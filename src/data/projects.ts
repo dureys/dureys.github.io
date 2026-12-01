@@ -38,7 +38,7 @@ export const enterpriseProjects: Project[] = [
           "because": "local terminology and account context matter as much as the initial model output."
         }
       ],
-      "impactDetail": "40% higher lead conversion at Andercore, with account research integrated into the sales workflow.",
+      "impactDetail": "40% higher conversion from new lead to account at Andercore, in a sales team of about 50 handling 2,500 leads a week. Account research now sits inside the sales workflow.",
       "watchNext": [
         "Enrichment completeness and incorrect account matches",
         "Conversion by segment and use of enriched records",
@@ -46,7 +46,7 @@ export const enterpriseProjects: Project[] = [
       ]
     },
     "systemNo": 1,
-    "impact": "40% higher lead conversion"
+    "impact": "40% higher conversion from new lead to account"
   },
   {
     "id": "case-management",
@@ -84,7 +84,7 @@ export const enterpriseProjects: Project[] = [
           "because": "a useful classification must lead to a responsible team and a next action."
         }
       ],
-      "impactDetail": "60% less support triage time at Andercore, following a pilot and expansion into additional routing categories.",
+      "impactDetail": "60% less support triage time at Andercore, on about 300 requests a month, after a pilot and expansion into more routing categories.",
       "watchNext": [
         "Incorrect department assignments",
         "Time waiting for the first responsible owner",
@@ -92,7 +92,7 @@ export const enterpriseProjects: Project[] = [
       ]
     },
     "systemNo": 2,
-    "impact": "60% less triage time"
+    "impact": "60% less triage time, on about 300 requests a month"
   },
   {
     "id": "salesforce-rebuild",
@@ -131,14 +131,15 @@ export const enterpriseProjects: Project[] = [
           "because": "local process requests still had to fit a coherent data and operating model."
         }
       ],
-      "impactDetail": "Delivered on time and within budget across five departments.",
+      "impactDetail": "Delivered in nine months, on time and within budget: 75 users in five departments on one platform. The team was three people, me, one admin and one developer.",
       "watchNext": [
         "Migration exceptions",
         "Adoption across field and office teams",
         "Ownership of process changes after rollout"
       ]
     },
-    "impact": "Five departments · on time and within budget"
+    "impact": "75 users, five departments, nine months, on time and within budget",
+    "systemNo": 2.5
   }
 ];
 
@@ -209,8 +210,8 @@ export const personalProjects: Project[] = [
     "isPrivate": false,
     "category": "data",
     "deepDive": {
-      "status": "Prototype in testing",
-      "timeframe": "Preparing for reader launch",
+      "status": "In use",
+      "timeframe": "24 issues published, public launch in preparation",
       "audience": "Participants who want useful analysis and a readable story from their league data",
       "flow": [
         "Official league data",
@@ -231,7 +232,7 @@ export const personalProjects: Project[] = [
           "because": "evaluation is meaningful only when predictions cannot change after the event."
         }
       ],
-      "impactDetail": "The prototype reconciled 60 historical scores and passed 19 regression tests. Current focus: reader testing, editorial usefulness and a repeatable publication workflow.",
+      "impactDetail": "24 issues published so far, one preview and one review per match week. The pipeline reconciled 60 historical scores and passed 19 regression tests before the first issue. The site, sign up and checkout are built and the public launch is in preparation.",
       "watchNext": [
         "Score agreement with official results",
         "Editorial usefulness in reader testing",

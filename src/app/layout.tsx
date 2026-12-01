@@ -1,39 +1,44 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, IBM_Plex_Sans, JetBrains_Mono } from 'next/font/google';
+import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
+const display = Newsreader({
+  subsets: ['latin', 'latin-ext'],
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
   variable: '--font-display',
+  adjustFontFallback: false,
 });
 
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
+const sans = IBM_Plex_Sans({
+  subsets: ['latin', 'latin-ext'],
   weight: ['400', '500', '600'],
   variable: '--font-sans',
 });
 
-const jetbrains = JetBrains_Mono({
+const mono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--font-mono',
 });
 
+const title = 'Oguzhan Durace | AI product owner who builds';
+const description =
+  'Product owner who also builds. Seven years of business platforms at Accenture, a Shell subsidiary and a B2B marketplace, now putting AI into daily work and shipping own products. Berlin.';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://dureys.github.io'),
   alternates: { canonical: '/' },
-  title: 'Oguzhan Durace | AI Systems Builder & Integrator',
-  description:
-    'AI implementation, workflow automation and business systems. Enterprise delivery experience and independent AI products, with process ownership from discovery through adoption. Berlin.',
+  title,
+  description,
   openGraph: {
-    title: 'Oguzhan Durace | AI Systems Builder & Integrator',
-    description:
-      'AI implementation, workflow automation and business systems. Enterprise delivery experience and independent AI products, with process ownership from discovery through adoption. Berlin.',
+    title,
+    description,
     url: 'https://dureys.github.io',
     siteName: 'Oguzhan Durace',
     locale: 'en_US',
     type: 'website',
+    images: [{ url: '/images/portrait.jpg', width: 1040, height: 1300, alt: 'Oguzhan Durace' }],
   },
   robots: {
     index: true,
@@ -47,11 +52,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${bricolage.variable} ${plexSans.variable} ${jetbrains.variable}`}
-    >
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <body className="font-sans antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

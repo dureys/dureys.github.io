@@ -1,18 +1,17 @@
 export function Footer() {
   return (
-    <footer className="border-t border-border-subtle bg-background px-6 py-8">
-      <div className="mx-auto flex max-w-content flex-col items-center gap-2 text-center font-mono text-xs text-text-muted sm:flex-row sm:justify-between">
-        <span>
-          &copy; {new Date().getFullYear()} Oguzhan Durace &middot; AI systems, product and delivery.
-        </span>
-        <a
-          href="https://github.com/dureys/dureys.github.io"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-colors hover:text-accent"
-        >
-          view source &rarr;
-        </a>
+    <footer className="bg-ink text-paper">
+      <div className="wrap flex flex-wrap items-baseline justify-between gap-3 border-t border-paper/20 py-6 text-xs text-paper/60">
+        <p>© 2026 Oguzhan Durace</p>
+        <p>
+          Set in Newsreader and IBM Plex.{' '}
+          <a
+            href="https://github.com/dureys/dureys.github.io"
+            className="inline-block py-2.5 underline decoration-paper/40 underline-offset-4 hover:text-paper"
+          >
+            Source on GitHub
+          </a>
+        </p>
       </div>
     </footer>
   );

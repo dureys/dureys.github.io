@@ -1,18 +1,16 @@
-import Link from 'next/link';
+import { Navbar } from '@/components/layout/Navbar';
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-6">
-      <div className="text-center">
-        <h1 className="mb-2 text-4xl font-bold text-text-primary">404</h1>
-        <p className="mb-6 text-sm text-text-secondary">Page not found.</p>
-        <Link
-          href="/"
-          className="text-sm text-accent transition-colors hover:text-blue-400"
-        >
-          Back to portfolio &rarr;
-        </Link>
-      </div>
-    </div>
+    <>
+      <Navbar />
+      <main id="main" className="wrap py-28">
+        <p className="mono-label mb-6">404</p>
+        <h1 className="max-w-2xl text-5xl font-medium leading-none md:text-7xl">This page is not here.</h1>
+        <a href="/" className="link mt-10 inline-block text-lg">
+          Back to the start
+        </a>
+      </main>
+    </>
   );
 }

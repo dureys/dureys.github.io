@@ -1,26 +1,70 @@
 import type { Metadata } from 'next';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { Contact } from '@/components/sections/Contact';
 import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { enterpriseProjects, personalProjects, referenceDesigns } from '@/data/projects';
+import { enterpriseProjects, personalProjects } from '@/data/projects';
+
 export const metadata: Metadata = {
- title: 'AI Workflow Case Studies | Oguzhan Durace',
- description: 'Business problems, connected tools and implementation decisions across enterprise AI workflows, independent products and reference designs.',
- alternates: { canonical: '/systems/' },
- openGraph: { title: 'AI Workflow Case Studies | Oguzhan Durace', description: 'Explore AI implementation through business context, tools, operating controls and outcomes.', url: 'https://dureys.github.io/systems/' },
+  title: 'Case studies | Oguzhan Durace',
+  description:
+    'Eight pieces of work in detail: the problem, what I built, the tradeoffs and what came out of it. Enterprise delivery and my own products.',
+  alternates: { canonical: '/systems/' },
+  openGraph: {
+    title: 'Case studies | Oguzhan Durace',
+    description: 'The problem, what I built, the tradeoffs and what came out of it.',
+    url: 'https://dureys.github.io/systems/',
+  },
 };
-const registry = [...enterpriseProjects, ...personalProjects, ...referenceDesigns].filter(p => p.systemNo !== undefined).sort((a,b) => (a.systemNo ?? 0) - (b.systemNo ?? 0));
-const counts = registry.reduce<Record<string, number>>((acc,p) => { const status=p.deepDive!.status; acc[status]=(acc[status] ?? 0)+1; return acc; }, {});
+
+const registry = [...enterpriseProjects, ...personalProjects]
+  .filter((p) => p.systemNo !== undefined && p.deepDive && p.deepDive.status !== 'Reference design')
+  .sort((a, b) => (a.systemNo ?? 0) - (b.systemNo ?? 0));
+
 export default function SystemsPage() {
- return <>
- <header className="border-b border-border-subtle px-6 py-5"><nav aria-label="Case study navigation" className="mx-auto flex max-w-content items-center justify-between gap-5 text-sm"><a href="/" className="font-mono text-text-secondary hover:text-accent">← Portfolio</a><a href="/#contact" className="text-text-secondary hover:text-accent">Discuss a role →</a></nav></header>
- <main className="px-6 py-14 md:py-20"><div className="mx-auto max-w-[900px]">
- <p className="mono-label mb-4 text-accent">AI implementation case studies</p>
- <h1 className="mb-6 max-w-3xl font-display text-4xl font-bold leading-tight text-text-primary md:text-6xl">AI workflows, from business problem to implementation.</h1>
- <p className="mb-6 max-w-2xl text-lg leading-relaxed text-text-secondary">Explore the process, the tools and the decisions behind my work. Each case states what I owned, what exists today and what the outcome establishes.</p>
- <p className="mb-8 max-w-2xl text-sm leading-relaxed text-text-muted">I own requirements, workflow logic, integrations and acceptance. Claude and Codex support implementation. Enterprise outcomes belong to the roles where they were delivered; independent prototypes and proposed designs carry their own status.</p>
- <div className="mb-8 flex flex-wrap gap-3 border-y border-border-subtle py-4">{Object.entries(counts).map(([status,count]) => <span key={status} className="font-mono text-xs text-text-secondary"><span className="text-accent">{count}</span> {status}</span>)}</div>
- <nav aria-label="Choose a case study" className="mb-12 grid gap-2 sm:grid-cols-2">{registry.map(p => <a key={p.id} href={'#'+p.id} className="rounded border border-border-subtle px-3 py-3 text-sm text-text-secondary hover:border-accent hover:text-accent"><span className="mr-2 font-mono text-accent">{String(p.systemNo).padStart(2,'0')}</span>{p.title}</a>)}</nav>
- <div className="space-y-8">{registry.map(p => <section id={p.id} key={p.id} className="scroll-mt-8"><p className="mb-2 font-mono text-sm text-accent">{String(p.systemNo).padStart(2,'0')}</p><Card project={p} /></section>)}</div>
- <div className="mt-14 rounded-lg border border-border-strong bg-surface p-8 text-center"><h2 className="mb-3 font-display text-2xl font-semibold text-text-primary">Have a workflow that needs an owner?</h2><p className="mb-6 text-sm leading-relaxed text-text-secondary">I am interested in AI implementation and product roles where I can connect business requirements to working systems and adoption.</p><div className="flex flex-wrap justify-center gap-3"><Button href="/#contact" variant="primary">Get in touch</Button><Button href="/Oguzhan_Durace_CV.pdf" variant="secondary">Download CV</Button></div></div>
- </div></main></>;
+  return (
+    <>
+      <Navbar />
+      <main id="main">
+        <div className="wrap pb-6 pt-14 md:pt-20">
+          <p className="mono-label mb-8">Case studies</p>
+          <h1 className="max-w-4xl text-[clamp(2.6rem,6vw,5rem)] font-medium leading-[0.98] tracking-[-0.03em]">
+            The work, with the tradeoffs left in.
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-text-secondary md:text-xl md:leading-relaxed">
+            Each case says what the problem was, what I owned, what exists today and what came out
+            of it. Results from my jobs belong to those jobs. My own projects carry their real
+            status, and the code is written with AI support.
+          </p>
+
+          <nav aria-label="Jump to a case study" className="mt-12 border-t border-ink">
+            <ol className="grid sm:grid-cols-2">
+              {registry.map((p, i) => (
+                <li key={p.id} className="border-b border-border-subtle">
+                  <a
+                    href={'#' + p.id}
+                    className="flex gap-4 py-3.5 pr-4 transition-colors duration-200 hover:text-accent"
+                  >
+                    <span className="font-mono text-sm text-text-muted">{String(i + 1).padStart(2, '0')}</span>
+                    <span>{p.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+
+        <div className="wrap pb-16 pt-8">
+          {registry.map((p, i) => (
+            <section id={p.id} key={p.id} aria-label={p.title}>
+              <Card project={p} index={i + 1} />
+            </section>
+          ))}
+        </div>
+
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
 }

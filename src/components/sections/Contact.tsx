@@ -1,72 +1,59 @@
-import { Section } from '@/components/layout/Section';
-import { AnimatedSection } from '@/components/ui/AnimatedSection';
-import { Button } from '@/components/ui/Button';
 import { personalInfo } from '@/data/personal';
 
 export function Contact() {
   return (
-    <Section id="contact">
-      <AnimatedSection>
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="mb-2 text-xs font-medium uppercase tracking-widest text-text-muted">
-            Contact
-          </h2>
-          <h3 className="mb-4 text-2xl font-semibold text-text-primary md:text-3xl">
-            Let’s build the next useful AI system.
-          </h3>
-          <p className="mb-8 text-sm text-text-secondary">
-            I am interested in AI product ownership, implementation, adoption,
-            automation and solutions roles in Berlin or remote within Germany.
-            If you need someone who connects business processes, technical
-            delivery and the people using the result, let’s talk.
-          </p>
+    <section id="contact" aria-labelledby="contact-title" className="bg-ink text-paper">
+      <div className="wrap py-20 md:py-28">
+        <p className="mb-8 text-[11px] font-medium uppercase tracking-[0.14em] text-paper/60">Contact</p>
+        <h2
+          id="contact-title"
+          className="max-w-4xl text-4xl font-medium leading-[1.04] md:text-6xl lg:text-7xl"
+        >
+          Hiring for an AI product, automation or deployment role? <em>Write to me.</em>
+        </h2>
 
-          <div className="flex flex-wrap justify-center gap-3">
-            <Button
-              href={`mailto:${personalInfo.email}?subject=AI%20role%20discussion`}
-              variant="primary"
-            >
-              Discuss an AI role
-            </Button>
-            <Button
-              href={personalInfo.linkedin}
-              variant="secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </Button>
-            <Button
-              href={personalInfo.github}
-              variant="secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </Button>
-          </div>
-          <a href={personalInfo.cvUrl} className="mt-6 inline-block text-sm text-accent underline underline-offset-4">Download my CV ↓</a>
+        <a
+          href={`mailto:${personalInfo.email}`}
+          className="mt-12 inline-block break-all font-display text-3xl underline decoration-[#e2222f] decoration-2 underline-offset-8 transition-colors duration-200 hover:text-[#ff5a66] md:text-5xl"
+        >
+          {personalInfo.email}
+        </a>
 
-          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="text-lg font-medium text-text-primary transition-colors hover:text-accent"
-            >
-              {personalInfo.email}
-            </a>
-            <span className="hidden text-border-subtle sm:inline">|</span>
-            <a
-              href={`tel:${personalInfo.phone?.replace(/\s/g, '')}`}
-              className="text-lg font-medium text-text-primary transition-colors hover:text-accent"
-            >
-              {personalInfo.phone}
-            </a>
+        <div className="mt-14 grid grid-cols-1 gap-8 border-t border-paper/25 pt-8 text-sm sm:grid-cols-3">
+          <div>
+            <p className="mb-2 text-paper/60">Based in</p>
+            <p>Berlin, Germany</p>
+            <p>Full work permission in Germany</p>
+            <p>Available now</p>
           </div>
-          <p className="mt-3 text-sm text-text-muted">
-            {personalInfo.location}
-          </p>
+          <div>
+            <p className="mb-2 text-paper/60">Languages</p>
+            <p>English, C1</p>
+            <p>German, B1</p>
+            <p>Turkish, native</p>
+          </div>
+          <div>
+            <p className="mb-2 text-paper/60">Elsewhere</p>
+            <ul>
+              <li>
+                <a href={personalInfo.linkedin} className="inline-block py-2.5 underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href={personalInfo.github} className="inline-block py-2.5 underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href={personalInfo.cvUrl} className="inline-block py-2.5 underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
+                  CV as PDF
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-      </AnimatedSection>
-    </Section>
+      </div>
+    </section>
   );
 }
