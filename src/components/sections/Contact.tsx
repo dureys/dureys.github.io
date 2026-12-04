@@ -28,7 +28,7 @@ export function Contact() {
           </div>
           <div>
             <p className="mb-2 text-paper/60">Languages</p>
-            <p>English, C1</p>
+            <p>English, C2</p>
             <p>German, B1</p>
             <p>Turkish, native</p>
           </div>
