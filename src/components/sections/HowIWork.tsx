@@ -1,15 +1,15 @@
 const points = [
   {
-    title: 'One seat, several jobs.',
-    body: 'In every company I ended up as a one person unit: product owner, product manager, admin and builder, usually two or three of those at once. At ubitricity the whole team was three people. At Andercore I led the Salesforce admins and developers and still built the AI workflows myself.',
+    title: 'Someone who already knows how your teams work.',
+    body: 'Seven years on the systems behind sales, customer support, logistics, supply chain and finance. I do not need months to learn where the hours go, so I find the problem worth solving quickly. In every company I held two or three roles at once: product owner, product manager, admin and builder.',
   },
   {
-    title: 'AI agents are my build team.',
-    body: 'I direct Claude Code and Codex to write the code. I own what gets built, the business rules, and the check that the result behaves the way the business needs. I say this openly because it is the point: one person can now ship what used to need a small team, as long as someone owns the judgement.',
+    title: 'A builder who works like a small team.',
+    body: 'I direct several AI agents at once. Claude Code and Codex write the code. I own what gets built, the business rules, and the check on everything that ships. I say this openly because it is the point: one person now delivers what used to need a small team, as long as someone owns the judgement.',
   },
   {
-    title: 'I start where the users sit.',
-    body: 'The lead research tool came out of shadowing sales reps. The support routing began with a few pilot categories. A workflow is finished when the people responsible for it use it, so training and feedback are part of the build and not an afterthought.',
+    title: 'Tools your people actually use.',
+    body: 'The lead research tool came out of sitting with sales reps. The support routing began with a few pilot categories and grew from there. I treat training and feedback as part of the build, because a tool nobody uses is worth nothing.',
   },
 ];
 
@@ -20,10 +20,10 @@ export function HowIWork() {
   return (
     <section id="how" aria-labelledby="how-title" className="bg-surface">
       <div className="wrap py-16 md:py-24">
-        <p className="mono-label mb-4">How I work</p>
+        <p className="mono-label mb-4">Why hire me</p>
         <h2 id="how-title" className="max-w-5xl text-4xl font-medium leading-[1.03] md:text-6xl">
-          Most AI projects stall between the slide and the daily habit.{' '}
-          <em className="text-accent">I work in that gap.</em>
+          Most AI projects stall between the demo and the daily routine.{' '}
+          <em className="text-accent">Here is what you get with me.</em>
         </h2>
 
         <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-3">

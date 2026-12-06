@@ -2,8 +2,8 @@ import { PersonalInfo } from '@/types';
 
 export const personalInfo: PersonalInfo = {
   name: 'Oguzhan Durace',
-  title: 'AI product owner',
-  tagline: 'Product owner who also builds the thing.',
+  title: 'Product manager and AI builder',
+  tagline: 'For seven years I built the systems that sales, support and operations teams work in. Now I upgrade them with AI.',
   location: 'Berlin, Germany',
   email: 'durace.o@gmail.com',
   phone: '+49 176 8009 3317',

@@ -2,7 +2,7 @@ import { personalInfo } from '@/data/personal';
 
 const links = [
   { label: 'Work', href: '/#work', always: true },
-  { label: 'How I work', href: '/#how', always: false },
+  { label: 'Why hire me', href: '/#how', always: false },
   { label: 'Experience', href: '/#experience', always: false },
   { label: 'Case studies', href: '/systems/', always: false },
   { label: 'Contact', href: '/#contact', always: true },

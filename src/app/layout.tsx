@@ -22,9 +22,9 @@ const mono = IBM_Plex_Mono({
   variable: '--font-mono',
 });
 
-const title = 'Oguzhan Durace | AI product owner who builds';
+const title = 'Oguzhan Durace | Product manager and AI builder';
 const description =
-  'Product owner who also builds. Seven years of business platforms at Accenture, a Shell subsidiary and a B2B marketplace, now putting AI into daily work and shipping own products. Berlin.';
+  'For seven years I built the systems that sales, support and operations teams work in. Now I upgrade them with AI, and I build it myself with a team of AI agents. Berlin.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dureys.github.io'),

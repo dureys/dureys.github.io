@@ -1,7 +1,5 @@
 import { personalInfo, ledger } from '@/data/personal';
 
-const facts = 'Berlin · Full work permission in Germany · Available now';
-
 function Portrait({ className }: { className: string }) {
   return (
     <div className={`overflow-hidden bg-[#e2222f] ${className}`}>
@@ -24,48 +22,54 @@ export function Hero() {
         <div className="grid grid-cols-5 items-end gap-x-4 lg:hidden">
           <Portrait className="col-span-1 aspect-[4/5]" />
           <div className="col-span-4">
-            <p className="mono-label">AI product owner · Berlin</p>
+            <p className="mono-label">Product manager and AI builder · Berlin</p>
             <p className="mt-1.5 text-xs leading-snug text-text-muted">
               Full work permission in Germany · Available now
             </p>
           </div>
         </div>
 
-        <p className="mono-label hidden lg:block">AI product owner</p>
-
-        {/*
-          Desktop: the headline is three fixed lines and the portrait is exactly as tall as
-          those three lines. --f is the headline size; the portrait is sized from it.
-        */}
-        <div className="mt-7 lg:mt-5 lg:flex lg:items-start lg:gap-10 lg:[--f:clamp(4.6rem,calc(10.1vw_-_8px),7.9rem)]">
-          <h1
-            id="hero-title"
-            className="text-[clamp(2.75rem,8.6vw,5.5rem)] font-medium leading-[0.94] tracking-[-0.035em] lg:whitespace-nowrap lg:text-[length:var(--f)]"
-          >
-            I&rsquo;m a product <br className="hidden lg:block" />
-            owner who <em className="text-accent">also</em> <br className="hidden lg:block" />
-            <em className="text-accent">builds</em> the thing.
-          </h1>
-          <Portrait className="hidden min-w-0 lg:block lg:h-[calc(var(--f)*2.6)] lg:flex-1" />
-        </div>
-
-        <p className="mt-8 max-w-[46rem] text-xl leading-relaxed text-text-secondary md:text-2xl md:leading-relaxed lg:mt-12 lg:max-w-none lg:text-[1.72rem] lg:leading-[1.5]">
-          Seven years of running business platforms at Accenture, a Shell subsidiary and a fast
-          growing B2B marketplace. Since 2024 I have put AI into the daily work of sales and
-          support teams. Today I build my own products, with AI agents as the build team.
+        <p className="mono-label hidden lg:block">
+          Product manager and AI builder · Berlin · Full work permission in Germany · Available now
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-base">
-          <a
-            href="#work"
-            className="bg-ink px-6 py-3.5 font-medium text-paper transition-colors duration-200 hover:bg-accent"
-          >
-            See the work
-          </a>
-          <a href={`mailto:${personalInfo.email}`} className="link py-3">
-            {personalInfo.email}
-          </a>
-          <p className="ml-auto hidden text-sm text-text-muted lg:block">{facts}</p>
+        {/* The story in one line: what I did for seven years, and what I do with it now. */}
+        <h1
+          id="hero-title"
+          className="mt-7 text-[clamp(2.4rem,7.6vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.03em] lg:mt-6 lg:text-[clamp(3.7rem,6.2vw,5.5rem)]"
+        >
+          For seven years I built the systems that sales, support and operations teams work in.{' '}
+          <em className="block text-accent">Now I upgrade them with AI.</em>
+        </h1>
+
+        {/* Desktop: the portrait is exactly as tall as the text beside it. */}
+        <div className="mt-8 grid grid-cols-1 gap-x-12 lg:mt-12 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="text-xl leading-relaxed text-text-secondary md:text-2xl md:leading-relaxed lg:text-[1.6rem] lg:leading-[1.5]">
+              I learned how companies really run at a global consulting firm, at an EV charging
+              company owned by an energy major, and at a B2B marketplace selling in five countries.
+              So I know where a team&rsquo;s hours go. What changed is that I no longer need a team
+              to build the fix: I direct several AI agents at once, review everything that ships,
+              and stay until people use it.
+            </p>
+            <p className="mt-5 text-xl font-medium leading-relaxed md:text-2xl lg:text-[1.6rem] lg:leading-[1.5]">
+              You hire one person who knows what to build, builds it, and gets it adopted.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-base">
+              <a
+                href="#work"
+                className="bg-ink px-6 py-3.5 font-medium text-paper transition-colors duration-200 hover:bg-accent"
+              >
+                See the work
+              </a>
+              <a href={`mailto:${personalInfo.email}`} className="link py-3">
+                {personalInfo.email}
+              </a>
+            </div>
+          </div>
+          <div className="relative hidden lg:col-span-4 lg:block">
+            <Portrait className="absolute inset-0" />
+          </div>
         </div>
       </div>
 
