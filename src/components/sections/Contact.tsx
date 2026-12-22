@@ -1,4 +1,4 @@
-import { personalInfo } from '@/data/personal';
+import { personalInfo, cvFiles } from '@/data/personal';
 
 export function Contact() {
   return (
@@ -23,7 +23,8 @@ export function Contact() {
           <div>
             <p className="mb-2 text-paper/60">Based in</p>
             <p>Berlin, Germany</p>
-            <p>Full work permission in Germany</p>
+            <p>German and Turkish citizen</p>
+            <p>Full EU work rights</p>
             <p>Available now</p>
           </div>
           <div>
@@ -32,8 +33,8 @@ export function Contact() {
             <p>German, B1</p>
             <p>Turkish, native</p>
           </div>
-          <div>
-            <p className="mb-2 text-paper/60">Elsewhere</p>
+          <div id="cv">
+            <p className="mb-2 text-paper/60">Elsewhere and CV</p>
             <ul>
               <li>
                 <a href={personalInfo.linkedin} className="inline-block py-2.5 underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
@@ -45,11 +46,13 @@ export function Contact() {
                   GitHub
                 </a>
               </li>
-              <li>
-                <a href={personalInfo.cvUrl} className="inline-block py-2.5 underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
-                  CV as PDF
-                </a>
-              </li>
+              {cvFiles.map((f) => (
+                <li key={f.href}>
+                  <a href={f.href} className="inline-block py-2.5 underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
+                    {f.label} (PDF)
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

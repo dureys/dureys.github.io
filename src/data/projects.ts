@@ -38,7 +38,7 @@ export const enterpriseProjects: Project[] = [
           "because": "local terminology and account context matter as much as the initial model output."
         }
       ],
-      "impactDetail": "40% higher conversion from new lead to account at Andercore, in a sales team of about 50 handling 2,500 leads a week. Account research now sits inside the sales workflow.",
+      "impactDetail": "About 40% higher conversion from new lead to account at Andercore, in a sales team of about 50 handling 2,500 leads a week. Research took about 30 minutes per lead before, so most leads were never researched. Account research now sits inside the sales workflow.",
       "watchNext": [
         "Enrichment completeness and incorrect account matches",
         "Conversion by segment and use of enriched records",
@@ -84,7 +84,7 @@ export const enterpriseProjects: Project[] = [
           "because": "a useful classification must lead to a responsible team and a next action."
         }
       ],
-      "impactDetail": "60% less support triage time at Andercore, on about 300 requests a month, after a pilot and expansion into more routing categories.",
+      "impactDetail": "About 60% less support triage time at Andercore, on more than 300 requests a week, after a pilot and expansion into more routing categories.",
       "watchNext": [
         "Incorrect department assignments",
         "Time waiting for the first responsible owner",
@@ -92,7 +92,7 @@ export const enterpriseProjects: Project[] = [
       ]
     },
     "systemNo": 2,
-    "impact": "60% less triage time, on about 300 requests a month"
+    "impact": "60% less triage time, on more than 300 requests a week"
   },
   {
     "id": "salesforce-rebuild",
@@ -198,7 +198,7 @@ export const personalProjects: Project[] = [
     "id": "fantasy-magazine",
     "title": "AI publishing product | Fantasy football",
     "description": "Official league data becomes a designed publication, with score validation and editorial review before release.",
-    "longDescription": "Building a publishing workflow that combines official league results and player data with analysis and a designed magazine. Numerical validation comes before editorial generation. Forecasts are fixed before matches and assessed against outcomes. I own scope, data quality, editorial review and preparation for reader launch, using AI coding agents for implementation.",
+    "longDescription": "Building a publishing workflow that combines official league results and player data with analysis and a designed magazine. Numerical validation comes before editorial generation. Forecasts are fixed before matches and assessed against outcomes. I own scope, data quality, editorial review and the release of every issue, using AI coding agents for implementation.",
     "technologies": [
       "Python",
       "REST APIs",
@@ -211,7 +211,7 @@ export const personalProjects: Project[] = [
     "category": "data",
     "deepDive": {
       "status": "In use",
-      "timeframe": "24 issues published, public launch in preparation",
+      "timeframe": "Launched in my own league, more than 30 issues published",
       "audience": "Participants who want useful analysis and a readable story from their league data",
       "flow": [
         "Official league data",
@@ -221,7 +221,7 @@ export const personalProjects: Project[] = [
         "Designed magazine"
       ],
       "problem": "Raw scores tell readers what happened, but a useful recurring publication needs reliable numbers, context and an editorial structure.",
-      "solution": "Building a publishing workflow that combines official league results and player data with analysis and a designed magazine. Numerical validation comes before editorial generation. Forecasts are fixed before matches and assessed against outcomes. I own scope, data quality, editorial review and preparation for reader launch, using AI coding agents for implementation.",
+      "solution": "Building a publishing workflow that combines official league results and player data with analysis and a designed magazine. Numerical validation comes before editorial generation. Forecasts are fixed before matches and assessed against outcomes. I own scope, data quality, editorial review and the release of every issue, using AI coding agents for implementation.",
       "tradeoffs": [
         {
           "head": "Verified numbers before generated prose",
@@ -232,7 +232,7 @@ export const personalProjects: Project[] = [
           "because": "evaluation is meaningful only when predictions cannot change after the event."
         }
       ],
-      "impactDetail": "24 issues published so far, one preview and one review per match week. The pipeline reconciled 60 historical scores and passed 19 regression tests before the first issue. The site, sign up and checkout are built and the public launch is in preparation.",
+      "impactDetail": "More than 30 issues published so far, one preview and one review per match week, read by every manager in the league. The pipeline reconciled 60 historical scores and passed 19 regression tests before the first issue. The site, sign up and checkout for the public edition are built.",
       "watchNext": [
         "Score agreement with official results",
         "Editorial usefulness in reader testing",

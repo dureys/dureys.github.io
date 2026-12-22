@@ -24,13 +24,13 @@ export function Hero() {
           <div className="col-span-4">
             <p className="mono-label">Product manager and AI builder · Berlin</p>
             <p className="mt-1.5 text-xs leading-snug text-text-muted">
-              Full work permission in Germany · Available now
+              German and Turkish citizen, full EU work rights · Available now
             </p>
           </div>
         </div>
 
         <p className="mono-label hidden lg:block">
-          Product manager and AI builder · Berlin · Full work permission in Germany · Available now
+          Product manager and AI builder · Berlin · German and Turkish citizen, full EU work rights · Available now
         </p>
 
         {/* The story in one line: what I did for seven years, and what I do with it now. */}
