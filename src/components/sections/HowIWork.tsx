@@ -1,15 +1,15 @@
 const points = [
   {
-    title: 'Someone who already knows how your teams work.',
-    body: 'Seven years on the systems behind sales, customer support, logistics, supply chain and finance. I do not need months to learn where the hours go, so I find the problem worth solving quickly. In every company I held two or three roles at once: product owner, product manager, admin and builder.',
+    title: 'I already know how your teams work',
+    body: 'Seven years on the systems behind sales, support, logistics, supply chain and finance. I do not need months to find where the hours go.',
   },
   {
-    title: 'A builder who works like a small team.',
-    body: 'I direct several AI agents at once. Claude Code and Codex write the code. I own what gets built, the business rules, and the check on everything that ships. I say this openly because it is the point: one person now delivers what used to need a small team, as long as someone owns the judgement.',
+    title: 'You get the output of a small team',
+    body: 'Claude Code and Codex write the code, several of them at once. I decide what gets built, set the business rules and check it before it ships.',
   },
   {
-    title: 'Tools your people actually use.',
-    body: 'The lead research tool came out of sitting with sales reps. The support routing began with a few pilot categories and grew from there. I treat training and feedback as part of the build, because a tool nobody uses is worth nothing.',
+    title: 'People use what I build',
+    body: 'The lead research came out of sitting with sales reps. The support routing began with a few categories and grew. Training and feedback are part of the build.',
   },
 ];
 
@@ -18,35 +18,30 @@ const code = ['Python', 'SQL', 'FastAPI', 'PostgreSQL', 'Docker'];
 
 export function HowIWork() {
   return (
-    <section id="how" aria-labelledby="how-title" className="bg-surface">
-      <div className="wrap py-16 md:py-24">
-        <p className="mono-label mb-4">Why hire me</p>
-        <h2 id="how-title" className="max-w-5xl text-4xl font-medium leading-[1.03] md:text-6xl">
-          Most AI projects stall between the demo and the daily routine.{' '}
-          <em className="text-accent">Here is what you get with me.</em>
-        </h2>
+    <section id="how" aria-labelledby="how-title" className="wrap pt-20 md:pt-32">
+      <h2 id="how-title" className="display max-w-5xl text-[clamp(2.7rem,6.6vw,6rem)]">
+        Most AI projects stall after the demo. Mine get used.
+      </h2>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-3">
-          {points.map((p, i) => (
-            <div key={p.title} className="border-t-2 border-ink pt-5">
-              <p className="font-mono text-sm text-text-muted">{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="mt-3 text-3xl font-medium leading-[1.08]">{p.title}</h3>
-              <p className="mt-4 text-lg leading-relaxed text-text-secondary">{p.body}</p>
-            </div>
-          ))}
-        </div>
-
-        <dl className="mt-12 grid grid-cols-1 gap-x-10 gap-y-6 border-t border-border-strong pt-7 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <dt className="mono-label mb-3">Tools I work with</dt>
-            <dd className="font-display text-2xl leading-snug md:text-3xl">{tools.join(' · ')}</dd>
+      <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-3">
+        {points.map((p) => (
+          <div key={p.title} className="border-t-4 border-ink pt-4">
+            <h3 className="text-3xl leading-[1.05]">{p.title}</h3>
+            <p className="mt-4 text-lg leading-relaxed text-text-secondary">{p.body}</p>
           </div>
-          <div>
-            <dt className="mono-label mb-3">Code I manage with AI support</dt>
-            <dd className="font-display text-2xl leading-snug md:text-3xl">{code.join(' · ')}</dd>
-          </div>
-        </dl>
+        ))}
       </div>
+
+      <dl className="mt-14 grid grid-cols-1 gap-x-10 gap-y-7 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <dt className="mono-label mb-2">Tools I work with</dt>
+          <dd className="text-2xl font-semibold leading-snug [font-stretch:88%]">{tools.join(', ')}</dd>
+        </div>
+        <div>
+          <dt className="mono-label mb-2">Code I manage with AI support</dt>
+          <dd className="text-2xl font-semibold leading-snug [font-stretch:88%]">{code.join(', ')}</dd>
+        </div>
+      </dl>
     </section>
   );
 }

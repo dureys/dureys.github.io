@@ -1,95 +1,95 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
 import { work } from '@/data/work';
+import { DotStage } from '@/components/ui/DotStage';
 
 export function Work() {
+  const [active, setActive] = useState(0);
+  const items = useRef<(HTMLLIElement | null)[]>([]);
+
+  // Desktop: the stage on the right stays put and follows the story that crosses the middle.
+  useEffect(() => {
+    const watch = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(items.current.indexOf(e.target as HTMLLIElement));
+        });
+      },
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+    items.current.forEach((el) => el && watch.observe(el));
+    return () => watch.disconnect();
+  }, []);
+
   return (
-    <section id="work" aria-labelledby="work-title" className="wrap pb-6 pt-16 md:pt-24">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <div>
-          <p className="mono-label mb-4">Work</p>
-          <h2 id="work-title" className="max-w-3xl text-4xl font-medium leading-[1.03] md:text-6xl">
-            Four things I shipped, and the call I made on each.
-          </h2>
-        </div>
-        <a href="/systems/" className="link inline-block py-3 text-sm font-medium">
+    <section id="work" aria-labelledby="work-title" className="wrap pt-20 md:pt-32">
+      <h2 id="work-title" className="display max-w-5xl text-[clamp(2.7rem,6.6vw,6rem)]">
+        Does one of these sound like your company?
+      </h2>
+      <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text-secondary">
+        Four problems I solved, and what changed.{' '}
+        <a href="/systems/" className="link font-medium text-text-primary">
           All eight case studies
         </a>
-      </div>
+      </p>
 
-      <ol>
-        {work.map((item, i) => (
-          <li key={item.id}>
-            <article
+      <div className="mt-6 lg:grid lg:grid-cols-12 lg:gap-x-14">
+        <ol className="lg:col-span-5">
+          {work.map((item, i) => (
+            <li
+              key={item.id}
               id={item.id}
-              className="grid grid-cols-1 gap-x-10 gap-y-6 border-t-2 border-ink py-9 md:py-11 lg:grid-cols-12"
+              ref={(el) => {
+                items.current[i] = el;
+              }}
+              className="py-10 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-16"
             >
-              <div className="lg:col-span-3">
-                <p className="font-display text-7xl font-medium leading-[0.85] tracking-tight text-accent md:text-[7.5rem]">
+              <h3 className="display text-[clamp(2.1rem,3.4vw,3.25rem)] leading-[1]">{item.problem}</h3>
+
+              <DotStage item={item} className="-mx-6 mt-7 md:mx-0 lg:hidden" />
+
+              <p className="mt-7 flex items-end gap-4">
+                <span className="display text-[5.5rem] leading-[0.8] text-accent">
+                  {item.about && <span className="mb-2 block text-xl leading-none">about</span>}
                   {item.value}
-                </p>
-                <p className="mt-4 max-w-[15rem] text-[0.95rem] font-medium leading-snug">{item.valueLabel}</p>
-              </div>
+                </span>
+                <span className="max-w-[13rem] font-medium leading-snug">{item.valueLabel}</span>
+              </p>
+              <p className="mt-7 text-lg leading-relaxed text-text-secondary">{item.body}</p>
+              <p className="mt-4 text-lg leading-relaxed">
+                <span className="font-semibold">The call I made:</span> {item.call}
+              </p>
 
-              <div className="lg:col-span-6">
-                <p className="text-sm text-text-muted">
-                  <span className="font-mono">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="mx-2">/</span>
-                  {item.where}
-                </p>
-                <h3 className="mt-3 text-3xl font-medium leading-[1.06] md:text-[2.75rem]">{item.title}</h3>
-                <p className="mt-5 text-lg leading-relaxed text-text-secondary">{item.body}</p>
+              {item.image && (
+                <figure className="mt-7">
+                  <img
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    width={item.image.width}
+                    height={item.image.height}
+                    loading="lazy"
+                    className="h-auto w-full border border-ink"
+                  />
+                  <figcaption className="mt-2 text-sm text-text-muted">{item.image.caption}</figcaption>
+                </figure>
+              )}
 
-                <ol
-                  aria-label="How it flows"
-                  className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-2 border-y border-border-subtle py-3.5 text-sm font-medium"
-                >
-                  {item.flow.map((step, n) => (
-                    <li key={step} className="flex items-center gap-2.5">
-                      {n > 0 && (
-                        <span aria-hidden="true" className="text-accent">
-                          →
-                        </span>
-                      )}
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-
-                {item.image && (
-                  <figure className="mt-7">
-                    <img
-                      src={item.image.src}
-                      alt={item.image.alt}
-                      width={item.image.width}
-                      height={item.image.height}
-                      loading="lazy"
-                      className="h-auto w-full border border-ink"
-                    />
-                    <figcaption className="mt-2 text-sm text-text-muted">{item.image.caption}</figcaption>
-                  </figure>
-                )}
-
-                <a href={item.href} className="link mt-3 inline-block py-3 text-sm font-medium">
+              <p className="mt-5 text-sm text-text-muted">
+                {item.where}.{' '}
+                <a href={item.href} className="link inline-block py-2 font-medium text-text-primary">
                   Read the case study
                 </a>
-              </div>
+              </p>
+            </li>
+          ))}
+        </ol>
 
-              <aside className="bg-surface p-6 lg:col-span-3 lg:self-start">
-                <p className="mono-label mb-3">The call I made</p>
-                <p className="font-display text-[1.45rem] italic leading-snug">{item.call}</p>
-              </aside>
-            </article>
-          </li>
-        ))}
-      </ol>
-
-      <p className="border-t-2 border-ink py-7 text-lg leading-relaxed text-text-secondary">
-        Also running every day: a Telegram to calendar service that asks back when a request is
-        unclear and recovers when a write fails.{' '}
-        <a href="/workflows/task-intake/" className="link font-medium text-text-primary">
-          Walk through how it behaves
-        </a>
-        .
-      </p>
+        <div className="hidden lg:col-span-7 lg:block">
+          <div className="sticky top-0 flex h-screen items-center py-8">
+            <DotStage item={work[active]} className="h-full max-h-[720px] w-full" />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

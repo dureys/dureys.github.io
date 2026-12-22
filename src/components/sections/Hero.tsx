@@ -1,114 +1,81 @@
 import { personalInfo, ledger } from '@/data/personal';
 
-function Portrait({ className }: { className: string }) {
-  return (
-    <div className={`overflow-hidden bg-[#e2222f] ${className}`}>
-      <img
-        src="/images/portrait.jpg"
-        alt="Portrait of Oguzhan Durace"
-        width={1040}
-        height={1300}
-        className="h-full w-full object-cover object-[center_15%]"
-      />
-    </div>
-  );
-}
-
 export function Hero() {
   return (
     <section aria-labelledby="hero-title">
-      <div className="wrap pb-12 pt-8 md:pt-12 lg:pb-16">
-        {/* Phone and tablet: a small portrait beside the label. */}
-        <div className="grid grid-cols-5 items-end gap-x-4 lg:hidden">
-          <Portrait className="col-span-1 aspect-[4/5]" />
-          <div className="col-span-4">
-            <p className="mono-label">AI builder and product manager · Berlin</p>
-            <p className="mt-1.5 text-xs leading-snug text-text-muted">
-              German and Turkish citizen, full EU work rights · Available now
-            </p>
-          </div>
-        </div>
+      <div className="relative overflow-hidden bg-poster">
+        <div className="wrap relative z-10 pt-6 lg:pt-8">
+          {/* His story in one line: seven years of systems, and what he does with them now. */}
+          <h1
+            id="hero-title"
+            className="display rise text-[clamp(2.6rem,11.9vw,6rem)] leading-[0.9] lg:text-[clamp(4.4rem,7.35vw,6.9rem)]"
+          >
+            For seven years I built the systems that sales, support and operations teams work in.{' '}
+            <span className="block text-white">Now I upgrade them with AI.</span>
+          </h1>
 
-        <p className="mono-label hidden lg:block">
-          AI builder and product manager · Berlin · German and Turkish citizen, full EU work rights · Available now
-        </p>
-
-        {/* The story in one line: what I did for seven years, and what I do with it now. */}
-        <h1
-          id="hero-title"
-          className="mt-7 text-[clamp(2.4rem,7.6vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.03em] lg:mt-6 lg:text-[clamp(3.7rem,6.2vw,5.5rem)]"
-        >
-          For seven years I built the systems that sales, support and operations teams work in.{' '}
-          <em className="block text-accent">Now I upgrade them with AI.</em>
-        </h1>
-
-        {/* Desktop: the portrait is exactly as tall as the text beside it. */}
-        <div className="mt-8 grid grid-cols-1 gap-x-12 lg:mt-12 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <p className="text-xl leading-relaxed text-text-secondary md:text-2xl md:leading-relaxed lg:text-[1.6rem] lg:leading-[1.5]">
-              I learned how companies really run at a global consulting firm, at an EV charging
-              company owned by an energy major, and at a B2B marketplace selling in five countries.
-              So I know where a team&rsquo;s hours go. What changed is that I no longer need a team
-              to build the fix: I direct several AI agents at once, review everything that ships,
-              and stay until people use it.
-            </p>
-            <p className="mt-5 text-xl font-medium leading-relaxed md:text-2xl lg:text-[1.6rem] lg:leading-[1.5]">
-              You hire one person who knows what to build, builds it, and gets it adopted.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-base">
-              <a
-                href="#agent"
-                className="bg-ink px-6 py-3.5 font-medium text-paper transition-colors duration-200 hover:bg-accent"
-              >
-                See an agent at work
-              </a>
-              <a href="#work" className="link py-3">
-                What I shipped
-              </a>
-              <a href={`mailto:${personalInfo.email}`} className="link py-3">
-                {personalInfo.email}
-              </a>
+          <div className="mt-5 grid grid-cols-1 lg:mt-9 lg:grid-cols-12 lg:gap-x-6">
+            <div className="rise pb-8 [animation-delay:120ms] lg:col-span-7 lg:pb-14">
+              <p className="text-[1.15rem] font-medium leading-snug md:text-[1.55rem] md:leading-[1.38]">
+                I learned how companies really run at a global consulting firm, an EV charging company
+                owned by an energy major, and a B2B marketplace selling in five countries. Today I turn an idea into a working tool in days, with a
+                team of AI agents, and I stay until people use it.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a
+                  href="#agent"
+                  className="bg-ink px-6 py-4 text-lg font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-ink"
+                >
+                  See an agent at work
+                </a>
+                <a
+                  href="/#cv"
+                  className="py-3 text-lg font-semibold underline decoration-ink/50 decoration-2 underline-offset-4 hover:decoration-ink"
+                >
+                  Get my CV
+                </a>
+              </div>
+              <p className="mt-6 font-medium leading-snug">
+                {personalInfo.title}, Berlin. German and Turkish citizen, full EU work rights. Available now.
+              </p>
             </div>
           </div>
-          <div className="relative hidden lg:col-span-4 lg:block">
-            <Portrait className="absolute inset-0" />
-          </div>
         </div>
+        {/* Bottom right on wide screens, small enough to leave the headline alone. */}
+        <img
+          src="/images/hero.jpg"
+          alt="Portrait of Oguzhan Durace"
+          width={1200}
+          height={984}
+          fetchPriority="high"
+          className="hero-photo mx-auto block h-auto w-full max-w-[32rem] lg:absolute lg:bottom-0 lg:right-0 lg:w-[33vw] lg:max-w-[37rem]"
+        />
       </div>
 
-      <div className="bg-ink text-paper">
-        <div className="wrap">
-          <p className="flex flex-wrap items-baseline gap-x-9 gap-y-2 border-b border-paper/20 py-5">
-            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-paper/60">Worked at</span>
-            {['Accenture', 'ubitricity, a Shell subsidiary', 'Andercore', 'Lemon One'].map((name) => (
-              <span key={name} className="font-display text-xl md:text-2xl">
-                {name}
-              </span>
-            ))}
-          </p>
-          <dl className="grid grid-cols-2 lg:grid-cols-4">
-            {ledger.map((item, i) => (
-              <div
-                key={item.value + item.label}
-                className={[
-                  'py-7 pr-4 md:py-11 md:pr-6',
-                  i % 2 === 1 ? 'border-l border-paper/20 pl-4 md:pl-6' : '',
-                  i >= 2 ? 'border-t border-paper/20 lg:border-t-0' : '',
-                  i === 2 ? 'lg:border-l lg:pl-6' : '',
-                ].join(' ')}
-              >
+      <div className="relative z-10 -mt-px bg-ink text-white">
+        <div className="wrap py-8 md:py-10">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+            {ledger.map((item) => (
+              <div key={item.value + item.label}>
                 <dt className="sr-only">{item.label}</dt>
                 <dd>
-                  <span className="block font-display text-6xl font-medium leading-none tracking-tight md:text-8xl">
+                  <span className="display block text-5xl md:text-6xl">
+                    {item.about && <span className="mr-2 text-xl md:text-2xl">about</span>}
                     {item.value}
                   </span>
-                  <span className="mt-4 block max-w-[17rem] text-[0.95rem] leading-snug text-paper/75">
-                    {item.label}
-                  </span>
+                  <span className="mt-2 block max-w-[16rem] leading-snug text-white/75">{item.label}</span>
                 </dd>
               </div>
             ))}
           </dl>
+          <p className="mt-9 flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-white/25 pt-6">
+            <span className="text-white/65">Worked at</span>
+            {['Accenture', 'ubitricity, a Shell subsidiary', 'Andercore', 'Lemon One'].map((name) => (
+              <span key={name} className="text-xl font-bold [font-stretch:85%] md:text-2xl">
+                {name}
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </section>

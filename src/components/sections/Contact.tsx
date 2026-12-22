@@ -2,53 +2,56 @@ import { personalInfo, cvFiles } from '@/data/personal';
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-ink text-paper">
+    <section id="contact" aria-labelledby="contact-title" className="bg-poster text-ink">
       <div className="wrap py-20 md:py-28">
-        <p className="mb-8 text-[11px] font-medium uppercase tracking-[0.14em] text-paper/60">Contact</p>
         <h2
           id="contact-title"
-          className="max-w-4xl text-4xl font-medium leading-[1.04] md:text-6xl lg:text-7xl"
+          className="display max-w-6xl text-[clamp(3.2rem,9vw,8.5rem)] text-white"
         >
-          Hiring for an AI product, automation or deployment role? <em>Write to me.</em>
+          Got an idea that should be a tool by now?
         </h2>
 
         <a
           href={`mailto:${personalInfo.email}`}
-          className="mt-12 inline-block break-all font-display text-3xl underline decoration-[#e2222f] decoration-2 underline-offset-8 transition-colors duration-200 hover:text-[#ff5a66] md:text-5xl"
+          className="mt-10 inline-block break-all bg-ink px-6 py-4 text-2xl font-bold text-white transition-colors duration-200 [font-stretch:85%] hover:bg-white hover:text-ink md:px-8 md:py-5 md:text-4xl"
         >
           {personalInfo.email}
         </a>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 border-t border-paper/25 pt-8 text-sm sm:grid-cols-3">
+        <p className="mt-6 max-w-xl text-xl font-medium leading-snug">
+          I am looking for an AI builder, automation, deployment or AI product role inside a company.
+        </p>
+
+        <div className="mt-14 grid grid-cols-1 gap-8 border-t-2 border-ink pt-8 sm:grid-cols-3">
           <div>
-            <p className="mb-2 text-paper/60">Based in</p>
+            <p className="mb-2 font-bold">Based in</p>
             <p>Berlin, Germany</p>
             <p>German and Turkish citizen</p>
             <p>Full EU work rights</p>
             <p>Available now</p>
           </div>
           <div>
-            <p className="mb-2 text-paper/60">Languages</p>
+            <p className="mb-2 font-bold">Languages</p>
             <p>English, C2</p>
             <p>German, B1</p>
             <p>Turkish, native</p>
           </div>
           <div id="cv">
-            <p className="mb-2 text-paper/60">Elsewhere and CV</p>
+            <p className="mb-2 font-bold">Elsewhere and CV</p>
             <ul>
               <li>
-                <a href={personalInfo.linkedin} className="inline-block py-2.5 underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
+                <a href={personalInfo.linkedin} className="inline-block py-2.5 underline decoration-ink/50 underline-offset-4 hover:decoration-ink">
                   LinkedIn
                 </a>
               </li>
               <li>
-                <a href={personalInfo.github} className="inline-block py-2.5 underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
+                <a href={personalInfo.github} className="inline-block py-2.5 underline decoration-ink/50 underline-offset-4 hover:decoration-ink">
                   GitHub
                 </a>
               </li>
               {cvFiles.map((f) => (
                 <li key={f.href}>
-                  <a href={f.href} className="inline-block py-2.5 underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
+                  <a href={f.href} className="inline-block py-2.5 underline decoration-ink/50 underline-offset-4 hover:decoration-ink">
                     {f.label} (PDF)
                   </a>
                 </li>

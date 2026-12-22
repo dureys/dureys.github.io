@@ -33,7 +33,7 @@ export interface Tradeoff {
 }
 
 export interface DeepDive {
-  status: 'Enterprise delivery' | 'Deployed project' | 'In use' | 'Working prototype' | 'Prototype in testing' | 'Reference design';
+  status: 'Rolled out at Andercore' | 'Rolled out at ubitricity' | 'Deployed project' | 'In use' | 'Working prototype' | 'Prototype in testing' | 'Reference design';
   /** When it was built or since when it runs, only where verifiable. */
   timeframe?: string;
   /** True when the work is covered by an NDA and described at pattern level. */

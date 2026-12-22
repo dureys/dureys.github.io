@@ -11,12 +11,12 @@ import { Contact } from '@/components/sections/Contact';
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <Navbar onRed />
       <main id="main">
         <Hero />
         <AgentRun />
-        <Work />
         <Studio />
+        <Work />
         <HowIWork />
         <Experience />
         <Contact />

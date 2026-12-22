@@ -4,33 +4,29 @@ import { ownership } from '@/data/ownership';
 
 interface CardProps {
   project: Project;
-  index?: number;
 }
 
-/** One case study, set as an editorial entry: no box, a rule on top, numbers in the margin. */
-export function Card({ project, index }: CardProps) {
+/** One case study, set as an editorial entry: no box, a rule on top, status in the margin. */
+export function Card({ project }: CardProps) {
   const dive = project.deepDive;
   const owned = ownership[project.id];
 
   return (
     <article className="grid grid-cols-1 gap-x-10 gap-y-5 border-t border-ink py-10 md:py-12 lg:grid-cols-12">
       <div className="lg:col-span-3">
-        {index !== undefined && (
-          <p className="font-mono text-sm text-text-muted">{String(index).padStart(2, '0')}</p>
-        )}
         {dive && (
           <>
-            <p className="mt-2 text-sm font-medium">{dive.status}</p>
+            <p className="text-sm font-medium">{dive.status}</p>
             {dive.timeframe && <p className="text-sm text-text-muted">{dive.timeframe}</p>}
           </>
         )}
       </div>
 
       <div className="lg:col-span-9">
-        <h2 className="text-3xl font-medium leading-[1.1] md:text-4xl">{project.title}</h2>
+        <h2 className="text-3xl leading-[1.06] md:text-5xl">{project.title}</h2>
 
         {project.impact && (
-          <p className="mt-4 font-display text-2xl italic leading-snug text-accent">{project.impact}</p>
+          <p className="mt-4 text-2xl font-semibold leading-snug text-accent">{project.impact}</p>
         )}
 
         <p className="mt-5 max-w-2xl text-lg leading-relaxed">{project.description}</p>

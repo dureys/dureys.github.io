@@ -19,7 +19,6 @@ export function WorkflowProof() {
               selected === i ? 'bg-ink text-paper' : 'hover:bg-surface-hover'
             }`}
           >
-            <span className="font-mono text-xs opacity-70">{String(i + 1).padStart(2, '0')}</span>
             {example.title}
           </button>
         ))}
@@ -32,15 +31,15 @@ export function WorkflowProof() {
       >
         <div className="lg:col-span-6">
           <p className="mono-label mb-3">What comes in</p>
-          <p className="font-display text-2xl leading-snug md:text-3xl">{current.input}</p>
+          <p className="text-2xl font-semibold leading-snug md:text-3xl">{current.input}</p>
           <p className="mono-label mb-3 mt-8">What the service plans</p>
-          <p className="border-l-2 border-ink pl-4 font-mono text-sm leading-relaxed text-text-secondary">
+          <p className="border-l-2 border-ink pl-4 leading-relaxed text-text-secondary">
             {current.plan}
           </p>
         </div>
         <div className="lg:col-span-6">
           <p className="mono-label mb-3">What the check showed</p>
-          <p className="font-display text-2xl italic leading-snug text-accent md:text-3xl">{current.result}</p>
+          <p className="text-2xl font-semibold leading-snug text-accent md:text-3xl">{current.result}</p>
           <p className="mt-4 leading-relaxed text-text-secondary">{current.detail}</p>
           <p className="mono-label mb-3 mt-8">Why it is built this way</p>
           <p className="leading-relaxed text-text-secondary">{current.decision}</p>
@@ -54,7 +53,7 @@ export function WorkflowProof() {
 
       <section className="mt-16 grid grid-cols-1 gap-x-10 gap-y-4 border-t border-ink pt-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <h2 className="text-2xl font-medium leading-tight md:text-3xl">The checks behind it</h2>
+          <h2 className="text-2xl leading-tight md:text-3xl">The checks behind it</h2>
           <p className="mt-3 text-sm leading-relaxed text-text-secondary">
             {evidence.passed} checks passed on 11 October 2026. {evidence.scope}
           </p>

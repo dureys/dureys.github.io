@@ -1,18 +1,10 @@
 import type { Metadata } from 'next';
-import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Archivo, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 
-const display = Newsreader({
+const sans = Archivo({
   subsets: ['latin', 'latin-ext'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  variable: '--font-display',
-  adjustFontFallback: false,
-});
-
-const sans = IBM_Plex_Sans({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600'],
+  axes: ['wdth'],
   variable: '--font-sans',
 });
 
@@ -38,7 +30,7 @@ export const metadata: Metadata = {
     siteName: 'Oguzhan Durace',
     locale: 'en_US',
     type: 'website',
-    images: [{ url: '/images/portrait.jpg', width: 1040, height: 1300, alt: 'Oguzhan Durace' }],
+    images: [{ url: '/images/share.png', width: 1200, height: 630, alt: 'Oguzhan Durace, AI builder and product manager' }],
   },
   robots: {
     index: true,
@@ -52,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body className="font-sans antialiased">
         <a
           href="#main"

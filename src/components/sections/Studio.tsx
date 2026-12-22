@@ -1,31 +1,23 @@
+import { SixMinutes } from '@/components/ui/SixMinutes';
+
 const team = [
   {
-    seat: 'Builders',
-    who: 'Claude Code and Codex',
-    body: 'They write the code for everything the studio builds. I set the scope and the business rules, and I review what they deliver.',
-    proof: 'Every day',
+    who: 'Claude Code and Codex build',
+    body: 'They write the code. I set the scope and the business rules, and I review what they deliver.',
   },
   {
-    seat: 'Volume workers',
-    who: 'Local models on my own machines',
-    body: 'One desktop computer summarised 601 documents in six minutes, with no API cost and no data leaving the machine. Claude directs them and reviews what they return.',
-    proof: '601 documents in 6 minutes',
+    who: 'Local models do the volume',
+    body: 'Long, boring, private jobs run on my own machines. A bigger model directs them and reviews the result.',
   },
   {
-    seat: 'Researchers',
-    who: 'Agents that take cards from a task board',
-    body: 'A card starts an agent on a private server. The agent does the work and reports back on the card, and I approve it or send it back.',
-    proof: 'See one run above',
+    who: 'Research agents take cards',
+    body: 'They live on a private server and pick up work from a board, like the run above.',
   },
   {
-    seat: 'Memory',
-    who: 'One knowledge base for all of them',
-    body: 'Every agent reads and writes the same reviewed notes and decisions through MCP tools. No session starts from zero, and a second agent can pick up where the first one stopped.',
-    proof: 'In daily use',
+    who: 'One memory serves them all',
+    body: 'Every agent reads and writes the same notes and decisions through MCP. No session starts from zero.',
   },
 ];
-
-const flow = ['Task card', 'Brief', 'Agent or plain code', 'Result on the card', 'I approve'];
 
 const shipped = [
   {
@@ -33,82 +25,66 @@ const shipped = [
     body: 'More than 30 issues, two every match week, on a hosted app with 37 automatic checks a day.',
   },
   {
-    title: 'A task service',
-    body: 'Turns a Telegram message into a task or a calendar entry. Runs every day and recovers when a write fails.',
-  },
-  {
     title: 'Lead finding for a textile business',
     body: 'An EU prospect list in about 30 minutes instead of days by hand. The rest of the sales desk is in build.',
+  },
+  {
+    title: 'A task service',
+    body: 'Turns a Telegram message into a task or a calendar entry. Runs every day, asks back when a request is unclear and recovers when a write fails.',
+    href: '/workflows/task-intake/',
+    link: 'See how it behaves',
   },
 ];
 
 export function Studio() {
   return (
-    <section id="studio" aria-labelledby="studio-title" className="wrap pb-16 pt-10 md:pb-24 md:pt-16">
-      <p className="mono-label mb-4">Dureys AI Studio · since December 2025</p>
-      <h2 id="studio-title" className="max-w-5xl text-4xl font-medium leading-[1.03] md:text-6xl">
-        My own studio: one person, <em className="text-accent">a team of AI agents.</em>
-      </h2>
-      <p className="mt-6 max-w-3xl text-xl leading-relaxed text-text-secondary">
-        I decide what gets built and I check everything that ships. The building, the research
-        and the volume work go to a team of AI agents. Each step goes to the cheapest worker that
-        can do it: plain code first, then local models, then the big models.
-      </p>
+    <section id="studio" aria-labelledby="studio-title">
+      <div className="wrap pt-20 md:pt-32">
+        <h2 id="studio-title" className="display max-w-5xl text-[clamp(2.7rem,6.6vw,6rem)]">
+          One person, a whole team of agents.
+        </h2>
+        <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text-secondary">
+          This is how I work every day in Dureys AI Studio, my own since December 2025. Each step goes to the
+          cheapest worker that can do it: plain code first, then local models, then the big ones.
+        </p>
 
-      <ol className="mt-12">
-        {team.map((t, i) => (
-          <li
-            key={t.seat}
-            className="grid grid-cols-1 gap-x-10 gap-y-2 border-t-2 border-ink py-7 lg:grid-cols-12"
-          >
-            <p className="font-mono text-sm text-text-muted lg:col-span-2 lg:pt-2">
-              {String(i + 1).padStart(2, '0')} / {t.seat}
-            </p>
-            <h3 className="text-3xl font-medium leading-tight lg:col-span-4">{t.who}</h3>
-            <p className="text-lg leading-relaxed text-text-secondary lg:col-span-4">{t.body}</p>
-            <p className="font-display text-xl italic leading-snug text-accent lg:col-span-2 lg:pt-1 lg:text-right">
-              {t.proof}
-            </p>
-          </li>
-        ))}
-      </ol>
+        <ul className="mt-12 grid grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          {team.map((t) => (
+            <li key={t.who} className="border-t-4 border-ink pt-4">
+              <h3 className="text-2xl leading-[1.08]">{t.who}</h3>
+              <p className="mt-3 leading-relaxed text-text-secondary">{t.body}</p>
+            </li>
+          ))}
+        </ul>
 
-      <ol
-        aria-label="How a task flows through the studio"
-        className="flex flex-wrap items-center gap-x-2.5 gap-y-2 border-y border-border-subtle py-3.5 text-sm font-medium"
-      >
-        {flow.map((step, n) => (
-          <li key={step} className="flex items-center gap-2.5">
-            {n > 0 && (
-              <span aria-hidden="true" className="text-accent">
-                →
-              </span>
-            )}
-            {step}
-          </li>
-        ))}
-      </ol>
+        <div className="mt-16 md:mt-20">
+          <SixMinutes />
+        </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-12">
-        <aside className="bg-surface p-6 lg:col-span-5">
-          <p className="mono-label mb-3">What a failure taught me</p>
-          <p className="font-display text-[1.45rem] italic leading-snug">
-            In one test every number was correct, yet the model had swapped winner and loser in 4 of
-            6 matches. Since then code makes every judgement that can be checked, and the model
-            only puts it into words.
+        <h3 className="mt-16 text-3xl md:mt-20 md:text-4xl">What the studio has shipped</h3>
+        <ul className="mt-6 grid grid-cols-1 gap-x-10 gap-y-6 lg:grid-cols-3">
+          {shipped.map((s) => (
+            <li key={s.title} className="text-lg leading-relaxed text-text-secondary">
+              <span className="font-semibold text-text-primary">{s.title}.</span> {s.body}
+              {s.href && (
+                <a href={s.href} className="link ml-1.5 font-medium text-text-primary">
+                  {s.link}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-20 bg-surface md:mt-28">
+        <div className="wrap grid grid-cols-1 gap-x-14 gap-y-7 py-16 md:py-24 lg:grid-cols-12 lg:items-end">
+          <h2 className="display text-[clamp(2.4rem,5.2vw,4.75rem)] lg:col-span-8">
+            Every number was right. The model still swapped winner and loser in 4 of 6 matches.
+          </h2>
+          <p className="text-xl leading-relaxed text-text-secondary lg:col-span-4">
+            That test changed how I build. Now code makes every judgement that can be checked, and
+            the model only puts it into words.
           </p>
-        </aside>
-
-        <div className="lg:col-span-7">
-          <p className="mono-label mb-3">What the studio has shipped</p>
-          <ul>
-            {shipped.map((s) => (
-              <li key={s.title} className="border-t border-border-strong py-4 first:border-t-0 first:pt-0">
-                <span className="text-lg font-medium">{s.title}.</span>{' '}
-                <span className="text-lg leading-relaxed text-text-secondary">{s.body}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

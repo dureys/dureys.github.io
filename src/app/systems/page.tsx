@@ -8,7 +8,7 @@ import { enterpriseProjects, personalProjects } from '@/data/projects';
 export const metadata: Metadata = {
   title: 'Case studies | Oguzhan Durace',
   description:
-    'Eight pieces of work in detail: the problem, what I built, the tradeoffs and what came out of it. Enterprise delivery and my own products.',
+    'Eight pieces of work in detail: the problem, what I built, the tradeoffs and what came out of it. Work inside companies and my own products.',
   alternates: { canonical: '/systems/' },
   openGraph: {
     title: 'Case studies | Oguzhan Durace',
@@ -27,8 +27,7 @@ export default function SystemsPage() {
       <Navbar />
       <main id="main">
         <div className="wrap pb-6 pt-14 md:pt-20">
-          <p className="mono-label mb-8">Case studies</p>
-          <h1 className="max-w-4xl text-[clamp(2.6rem,6vw,5rem)] font-medium leading-[0.98] tracking-[-0.03em]">
+          <h1 className="max-w-4xl display text-[clamp(3rem,8vw,7rem)]">
             The work, with the tradeoffs left in.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-text-secondary md:text-xl md:leading-relaxed">
@@ -38,15 +37,15 @@ export default function SystemsPage() {
           </p>
 
           <nav aria-label="Jump to a case study" className="mt-12 border-t border-ink">
-            <ol className="grid sm:grid-cols-2">
-              {registry.map((p, i) => (
+            <ol className="grid gap-x-10 sm:grid-cols-2">
+              {registry.map((p) => (
                 <li key={p.id} className="border-b border-border-subtle">
                   <a
                     href={'#' + p.id}
                     className="flex gap-4 py-3.5 pr-4 transition-colors duration-200 hover:text-accent"
                   >
-                    <span className="font-mono text-sm text-text-muted">{String(i + 1).padStart(2, '0')}</span>
                     <span>{p.title}</span>
+                    {p.deepDive && <span className="ml-auto shrink-0 text-right text-sm text-text-muted">{p.deepDive.status}</span>}
                   </a>
                 </li>
               ))}
@@ -55,9 +54,9 @@ export default function SystemsPage() {
         </div>
 
         <div className="wrap pb-16 pt-8">
-          {registry.map((p, i) => (
+          {registry.map((p) => (
             <section id={p.id} key={p.id} aria-label={p.title}>
-              <Card project={p} index={i + 1} />
+              <Card project={p} />
             </section>
           ))}
         </div>

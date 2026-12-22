@@ -17,9 +17,8 @@ export default function TaskIntake() {
       <Navbar />
       <main id="main">
         <div className="wrap pb-20 pt-14 md:pt-20">
-          <p className="mono-label mb-8">Inside a working integration</p>
-          <h1 className="max-w-4xl text-[clamp(2.6rem,6vw,5rem)] font-medium leading-[0.98] tracking-[-0.03em]">
-            The request is easy. <em className="text-accent">The edges are the work.</em>
+          <h1 className="max-w-4xl display text-[clamp(3rem,8vw,7rem)]">
+            The request is easy. <span className="text-accent">The edges are the work.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-text-secondary md:text-xl md:leading-relaxed">
             I send a message on Telegram and it becomes a task and a calendar entry. The interesting

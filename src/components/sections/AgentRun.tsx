@@ -2,15 +2,15 @@
 import { useEffect, useState } from 'react';
 
 /*
- * A recorded run, not a live demo: card DUR-38 on the agent board, 11 November 2026.
- * Times are from the board and the files on the server (Berlin time). Quotes are word for word
- * from the agent's fact sheet, shortened only where three dots stand.
+ * A recorded run, not a live demo: card DUR-294 on the agent board, 22 December 2026.
+ * Times, tool calls and cost are from the board's own log (Berlin time). The quote is word for word
+ * from the agent's fact sheet. The two dates shown were checked against pages of the Commission.
  */
 const steps = [
-  { time: '17:15', title: 'A card goes on the board', note: 'It holds a brief: what I need, and the rules.' },
-  { time: '17:20', title: 'An agent takes it', note: 'It had to wait for another job first. One runs at a time.' },
-  { time: '17:25', title: 'The result is on the card', note: '1,206 words and 10 sources, after five minutes of work.' },
-  { time: 'Last', title: 'A person decides', note: 'The board keeps the card open until I approve it or send it back.' },
+  { time: '18:00', title: 'A question goes on the board', note: 'One card with a brief: what is needed, and the rules.' },
+  { time: '18:01', title: 'An agent takes it', note: 'It opens official pages and reads. Nobody steers.' },
+  { time: '18:05', title: 'The answer is on the card', note: 'Dates, sources, and what it could not confirm.' },
+  { time: 'Last', title: 'A person decides', note: 'The card stays open until I approve it or send it back.' },
 ];
 
 const STEP_MS = 4500;
@@ -19,87 +19,79 @@ function Panel({ step }: { step: number }) {
   if (step === 0) {
     return (
       <>
-        <p className="mono-label mb-3">The card</p>
-        <p className="font-display text-2xl leading-snug md:text-3xl">
-          Produce a sourced fact sheet for a short history video on the battle of Manzikert&nbsp;&hellip;
+        <p className="text-2xl font-semibold leading-snug md:text-3xl">
+          Which EU rules for textiles are coming, from which date, and does each one already apply to a
+          small company?
         </p>
-        <p className="mono-label mb-3 mt-8">Three of the rules in the brief</p>
-        <ul className="space-y-3 text-lg leading-relaxed text-text-secondary">
-          <li>A number the sources disagree on is a range with its basis, never one confident value.</li>
-          <li>Open every link you cite. Do not cite a page you did not open.</li>
-          <li>Do not fill gaps.</li>
+        <p className="mb-3 mt-8 text-white/65">Three of the rules in the brief</p>
+        <ul className="space-y-3 text-lg leading-relaxed">
+          <li className="border-l-4 border-poster pl-4">A plan is not a law. If a date comes from a work plan, say so.</li>
+          <li className="border-l-4 border-poster pl-4">Open every link you cite.</li>
+          <li className="border-l-4 border-poster pl-4">Do not fill gaps.</li>
         </ul>
       </>
     );
   }
   if (step === 1) {
     return (
-      <>
-        <p className="mono-label mb-3">At work, with nobody steering</p>
-        <dl className="grid grid-cols-2 gap-x-8 gap-y-7">
-          {[
-            ['5 min 4 s', 'of work'],
-            ['46', 'tool calls'],
-            ['10', 'sources listed, each with a link'],
-            ['1', 'heavy job at a time, by design'],
-          ].map(([value, label]) => (
-            <div key={label} className="border-t border-border-strong pt-3">
-              <dt className="sr-only">{label}</dt>
-              <dd>
-                <span className="block font-display text-4xl font-medium leading-none md:text-5xl">{value}</span>
-                <span className="mt-2 block leading-snug text-text-secondary">{label}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </>
+      <dl className="grid grid-cols-2 gap-x-8 gap-y-9">
+        {[
+          ['4:19', 'minutes of work'],
+          ['47', 'tool calls'],
+          ['8', 'sources, all from the European Union itself'],
+          ['4 cents', 'of model time, estimated'],
+        ].map(([value, label]) => (
+          <div key={label}>
+            <dt className="sr-only">{label}</dt>
+            <dd>
+              <span className="display block text-6xl text-poster md:text-7xl">{value}</span>
+              <span className="mt-2 block text-lg leading-snug">{label}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
     );
   }
   if (step === 2) {
     return (
       <>
-        <p className="mono-label mb-3">From the agent&rsquo;s fact sheet</p>
         <dl>
           {[
-            ['Date of the battle', '26 August 1071', 'high confidence'],
-            ['Byzantine army on campaign', '40,000 to 60,000', 'low confidence'],
-            ['Byzantine army on the field', 'not verified', 'no number given'],
-          ].map(([claim, shown, confidence]) => (
+            ['Ban on destroying unsold clothes, large companies', '19 July 2026', 'in the law'],
+            ['Digital passport for every textile product', 'No date in law', 'only a plan for late 2027'],
+            ['Will that passport cover fabric sold by the roll?', 'Not verified', 'the rule is not written yet'],
+          ].map(([claim, shown, note]) => (
             <div
               key={claim}
-              className="grid grid-cols-1 gap-x-6 gap-y-1 border-t border-border-strong py-3.5 sm:grid-cols-[1fr_auto] sm:items-baseline"
+              className="grid grid-cols-1 gap-x-6 gap-y-1 border-b border-white/25 py-4 first:pt-0 sm:grid-cols-[1fr_auto] sm:items-center"
             >
-              <dt className="text-text-secondary">{claim}</dt>
+              <dt className="max-w-[17rem] leading-snug text-white/80">{claim}</dt>
               <dd className="sm:text-right">
-                <span className="font-display text-2xl font-medium">{shown}</span>
-                <span className="ml-3 text-sm text-text-muted">{confidence}</span>
+                <span className="display block text-3xl">{shown}</span>
+                <span className="text-sm text-white/65">{note}</span>
               </dd>
             </div>
           ))}
         </dl>
-        <blockquote className="mt-5 border-l-2 border-accent pl-4 font-display text-2xl italic leading-snug">
-          &ldquo;We do not know how many Byzantines were on the field.&rdquo;
+        <blockquote className="mt-6 text-2xl font-semibold leading-snug">
+          &ldquo;&hellip; don&rsquo;t buy a DPP system based on a purported mandatory date.&rdquo;
         </blockquote>
-        <p className="mt-4 leading-relaxed text-text-secondary">
-          This is the part I care about. The agent had no solid source for that number, so it said so
-          instead of making one up.
+        <p className="mt-3 leading-relaxed text-white/80">
+          DPP is that digital passport. Where the agent did not know, it said so, and it warned against
+          paying for something too early.
         </p>
       </>
     );
   }
   return (
     <>
-      <p className="mono-label mb-3">What the review found</p>
-      <p className="font-display text-2xl leading-snug md:text-3xl">
-        Good enough to work from. Not good enough to publish.
+      <p className="display text-4xl md:text-5xl">Good enough to plan with. Not yet good enough to act on.</p>
+      <p className="mt-6 text-lg leading-relaxed text-white/80">
+        A second check found the ban and passport dates on the Commission&rsquo;s own pages. The dates for
+        the waste rules still have to be read in the law itself.
       </p>
-      <p className="mt-5 text-lg leading-relaxed text-text-secondary">
-        Four of the ten sources came from one book. And when the same brief ran twice, one run gave
-        a number for the army on the field and the other refused to.
-      </p>
-      <p className="mt-4 text-lg leading-relaxed text-text-secondary">
-        So a person decides what leaves the board, and numbers the sources argue about get a second
-        check.
+      <p className="mt-4 text-lg leading-relaxed text-white/80">
+        That is the split I build for: agents do the digging, a person owns the decision.
       </p>
     </>
   );
@@ -132,31 +124,28 @@ export function AgentRun() {
   };
 
   return (
-    <section id="agent" aria-labelledby="agent-title" className="wrap pt-16 md:pt-24">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-        <div>
-          <p className="mono-label mb-4">One of my agents at work</p>
-          <h2 id="agent-title" className="max-w-4xl text-4xl font-medium leading-[1.03] md:text-6xl">
-            A card goes in. Ten minutes later <em className="text-accent">the research is on it.</em>
-          </h2>
-          <p className="mt-5 max-w-3xl text-xl leading-relaxed text-text-secondary">
-            The topic is a history video. What matters is what the agent does when it does not know
-            something.
-          </p>
-        </div>
+    <section id="agent" aria-labelledby="agent-title" className="wrap pt-20 md:pt-32">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+        <h2 id="agent-title" className="display max-w-5xl text-[clamp(2.7rem,6.6vw,6rem)]">
+          A question goes in. Five minutes later I have an answer I can check.
+        </h2>
+        <p className="max-w-xl text-xl leading-relaxed text-text-secondary">
+          A real question from the textile business, researched by one agent on its own. It also says what
+          it could not confirm.
+        </p>
         <button
           type="button"
           onClick={play}
-          className="min-h-[48px] cursor-pointer border border-ink px-5 py-3 font-medium transition-colors duration-200 hover:bg-ink hover:text-paper"
+          className="min-h-[52px] cursor-pointer bg-poster px-6 py-3.5 text-lg font-semibold transition-colors duration-200 hover:bg-ink hover:text-white"
         >
           {playing ? 'Pause' : 'Play the run'}
         </button>
       </div>
 
-      <div className="grid grid-cols-1 border-y-2 border-ink lg:grid-cols-12">
-        <ol className="lg:col-span-5 lg:border-r lg:border-ink">
+      <div className="-mx-6 bg-ink text-white md:mx-0 lg:grid lg:grid-cols-12">
+        <ol className="lg:col-span-5">
           {steps.map((s, i) => (
-            <li key={s.title} className="border-b border-border-strong last:border-b-0">
+            <li key={s.title}>
               <button
                 type="button"
                 aria-pressed={step === i}
@@ -165,21 +154,19 @@ export function AgentRun() {
                   setStarted(true);
                   setStep(i);
                 }}
-                className={`grid w-full cursor-pointer grid-cols-[4rem_1fr] gap-x-3 px-4 py-4 text-left transition-colors duration-200 md:py-5 ${
-                  step === i ? 'bg-ink text-paper' : 'hover:bg-surface-hover'
+                className={`grid w-full cursor-pointer grid-cols-[3.6rem_1fr] gap-x-3 px-6 py-5 text-left transition-colors duration-200 lg:py-7 lg:pl-8 ${
+                  step === i ? 'bg-poster text-ink' : 'hover:bg-white/10'
                 }`}
               >
-                <span className="pt-1 font-mono text-sm opacity-70">{s.time}</span>
+                <span className="pt-1 tabular-nums">{s.time}</span>
                 <span>
-                  <span className="block font-display text-2xl font-medium leading-tight">{s.title}</span>
-                  <span className={`mt-1 block leading-snug ${step === i ? 'text-paper/75' : 'text-text-secondary'}`}>
-                    {s.note}
-                  </span>
+                  <span className="block text-2xl font-bold leading-tight [font-stretch:80%]">{s.title}</span>
+                  <span className={`mt-1 block leading-snug ${step === i ? '' : 'text-white/70'}`}>{s.note}</span>
                 </span>
               </button>
               {/* Phone: the result opens right under the step that was tapped. */}
               {step === i && (
-                <div className="border-t border-ink bg-surface p-5 lg:hidden">
+                <div className="px-6 py-7 lg:hidden">
                   <Panel step={i} />
                 </div>
               )}
@@ -188,14 +175,13 @@ export function AgentRun() {
         </ol>
         <div
           aria-live={playing ? 'off' : 'polite'}
-          className="hidden min-h-[29rem] bg-surface p-10 lg:col-span-7 lg:block"
+          className="hidden min-h-[31rem] p-12 lg:col-span-7 lg:flex lg:flex-col lg:justify-center"
         >
           <Panel step={step} />
         </div>
       </div>
-      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-text-muted">
-        A recorded run from 11 November 2026, Berlin times. Nothing runs live on this page. I connected
-        the board to the agents that same afternoon.
+      <p className="mt-4 text-sm leading-relaxed text-text-muted">
+        A recorded run from 22 December 2026, Berlin time. Nothing runs live on this page.
       </p>
     </section>
   );

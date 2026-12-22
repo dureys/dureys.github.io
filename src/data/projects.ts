@@ -16,14 +16,14 @@ export const enterpriseProjects: Project[] = [
     "isPrivate": true,
     "category": "ai",
     "deepDive": {
-      "status": "Enterprise delivery",
-      "timeframe": "Andercore · 2024 to 2025",
+      "status": "Rolled out at Andercore",
+      "timeframe": "2024 to 2025",
       "audience": "Sales and revenue operations teams",
       "flow": [
         "Account record",
         "LLM enrichment via Make",
         "Salesforce context",
-        "Representative review",
+        "Rep checks it",
         "User feedback"
       ],
       "problem": "Sales representatives needed account context to prioritise and prepare their next interaction. Repetitive research interrupted the sales workflow.",
@@ -38,7 +38,7 @@ export const enterpriseProjects: Project[] = [
           "because": "local terminology and account context matter as much as the initial model output."
         }
       ],
-      "impactDetail": "About 40% higher conversion from new lead to account at Andercore, in a sales team of about 50 handling 2,500 leads a week. Research took about 30 minutes per lead before, so most leads were never researched. Account research now sits inside the sales workflow.",
+      "impactDetail": "About 40% higher conversion from new lead to account at Andercore, in a sales team of about 50 handling 2,500 leads a week. Research took about 30 minutes per lead before, so most leads were never researched. The rollout put account research inside the sales workflow.",
       "watchNext": [
         "Enrichment completeness and incorrect account matches",
         "Conversion by segment and use of enriched records",
@@ -46,7 +46,7 @@ export const enterpriseProjects: Project[] = [
       ]
     },
     "systemNo": 1,
-    "impact": "40% higher conversion from new lead to account"
+    "impact": "About 40% higher conversion from new lead to account"
   },
   {
     "id": "case-management",
@@ -62,8 +62,8 @@ export const enterpriseProjects: Project[] = [
     "isPrivate": true,
     "category": "ai",
     "deepDive": {
-      "status": "Enterprise delivery",
-      "timeframe": "Andercore · 2024 to 2025",
+      "status": "Rolled out at Andercore",
+      "timeframe": "2024 to 2025",
       "audience": "Customer service and operations teams",
       "flow": [
         "Incoming email",
@@ -92,7 +92,7 @@ export const enterpriseProjects: Project[] = [
       ]
     },
     "systemNo": 2,
-    "impact": "60% less triage time, on more than 300 requests a week"
+    "impact": "About 60% less triage time, on more than 300 requests a week"
   },
   {
     "id": "salesforce-rebuild",
@@ -109,8 +109,8 @@ export const enterpriseProjects: Project[] = [
     "isPrivate": true,
     "category": "salesforce",
     "deepDive": {
-      "status": "Enterprise delivery",
-      "timeframe": "ubitricity · 2023 to 2024",
+      "status": "Rolled out at ubitricity",
+      "timeframe": "2023 to 2024",
       "audience": "Organisations reconciling processes across departments",
       "flow": [
         "Department requirements",
@@ -124,7 +124,7 @@ export const enterpriseProjects: Project[] = [
       "tradeoffs": [
         {
           "head": "A phased rollout",
-          "because": "migration dependencies and user readiness needed to be coordinated."
+          "because": "each group could be trained as its part went live."
         },
         {
           "head": "Shared requirements with explicit priorities",
