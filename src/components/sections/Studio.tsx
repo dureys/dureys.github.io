@@ -36,15 +36,34 @@ const shipped = [
   },
 ];
 
+const broke = [
+  {
+    what: 'Every number was right. The model still swapped winner and loser in 4 of 6 matches.',
+    now: 'Code makes every judgement that can be checked. The model only puts it into words.',
+  },
+  {
+    what: 'A model thought for 3,000 tokens and answered nothing.',
+    now: 'Small jobs get no thinking time. The same model then answered in seconds.',
+  },
+  {
+    what: 'Three agent runs died after one minute.',
+    now: 'A failed run now stops, blocks its card and says why.',
+  },
+  {
+    what: 'A stronger model checked 24 of the 601 summaries. None invented a fact, but 5 were weak.',
+    now: 'Code now marks empty and outdated notes, so no agent trusts them blindly.',
+  },
+];
+
 export function Studio() {
   return (
     <section id="studio" aria-labelledby="studio-title">
       <div className="wrap pt-20 md:pt-32">
         <h2 id="studio-title" className="display max-w-5xl text-[clamp(2.7rem,6.6vw,6rem)]">
-          One person, a whole team of agents.
+          My team never sleeps. I still check their work.
         </h2>
         <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text-secondary">
-          This is how I work every day in Dureys AI Studio, my own since December 2025. Each step goes to the
+          One person, a whole team of AI agents. That is Dureys AI Studio, my own since December 2025. Each step goes to the
           cheapest worker that can do it: plain code first, then local models, then the big ones.
         </p>
 
@@ -77,14 +96,19 @@ export function Studio() {
       </div>
 
       <div className="mt-20 bg-surface md:mt-28">
-        <div className="wrap grid grid-cols-1 gap-x-14 gap-y-7 py-16 md:py-24 lg:grid-cols-12 lg:items-end">
-          <h2 className="display text-[clamp(2.4rem,5.2vw,4.75rem)] lg:col-span-8">
-            Every number was right. The model still swapped winner and loser in 4 of 6 matches.
-          </h2>
-          <p className="text-xl leading-relaxed text-text-secondary lg:col-span-4">
-            That test changed how I build. Now code makes every judgement that can be checked, and
-            the model only puts it into words.
-          </p>
+        <div className="wrap py-16 md:py-24">
+          <h2 className="display text-[clamp(2.7rem,6.6vw,6rem)]">What broke, and what I changed.</h2>
+          <dl className="mt-10">
+            {broke.map((b) => (
+              <div
+                key={b.what}
+                className="grid grid-cols-1 gap-x-14 gap-y-3 border-t border-ink py-7 lg:grid-cols-12 lg:items-baseline"
+              >
+                <dt className="text-2xl font-bold leading-[1.12] [font-stretch:80%] md:text-4xl lg:col-span-7">{b.what}</dt>
+                <dd className="text-lg leading-relaxed text-text-secondary lg:col-span-5">{b.now}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

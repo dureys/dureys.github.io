@@ -68,7 +68,7 @@ export const work: WorkItem[] = [
     problem: 'Lots of data, and no story in it.',
     title: 'A weekly magazine built from league data',
     where: 'My own product, 2026',
-    body: 'A fantasy football league makes a lot of numbers and no story. My pipeline pulls the official data, checks every score in code, freezes its forecasts before kickoff and only then lets AI write. Every manager in my league reads it, and the site, sign up and checkout for the public edition are built.',
+    body: 'A fantasy football league makes a lot of numbers and no story. My pipeline pulls the official data, checks every score in code, freezes its forecasts before kickoff and only then lets AI write. All 12 managers in my league read it, and the site, sign up and checkout for the public edition are built.',
     call: 'Check the numbers before a single sentence is written. A good story cannot fix a wrong score.',
     value: '30+',
     valueLabel: 'issues so far, two every match week',

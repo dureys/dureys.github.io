@@ -1,8 +1,8 @@
 import { personalInfo } from '@/data/personal';
 
 const links = [
-  { label: 'Studio', href: '/#studio', always: false },
   { label: 'Work', href: '/#work', always: true },
+  { label: 'Studio', href: '/#studio', always: false },
   { label: 'Why hire me', href: '/#how', always: false },
   { label: 'Experience', href: '/#experience', always: false },
   { label: 'Case studies', href: '/systems/', always: false },

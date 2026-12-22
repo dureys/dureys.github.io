@@ -19,10 +19,10 @@ export function Hero() {
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
-                href="#agent"
+                href="#catch"
                 className="bg-ink px-6 py-4 text-lg font-semibold text-white transition-colors duration-200 hover:bg-accent"
               >
-                See an agent at work
+                Catch my AI making a mistake
               </a>
               <a href="/#cv" className="link py-3 text-lg font-semibold">
                 Get my CV

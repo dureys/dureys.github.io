@@ -20,7 +20,7 @@ export function HowIWork() {
   return (
     <section id="how" aria-labelledby="how-title" className="wrap pt-20 md:pt-32">
       <h2 id="how-title" className="display max-w-5xl text-[clamp(2.7rem,6.6vw,6rem)]">
-        Most AI projects stall after the demo. Mine get used.
+        A demo is fun. People using it every day is more fun.
       </h2>
 
       <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-3">
