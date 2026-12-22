@@ -87,14 +87,6 @@
       rx 0.8s;
   }
 
-  /* The photo has its own red behind him. Fade the edges so it melts into the page. */
-  .hero-photo {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%), linear-gradient(to right, transparent, #000 5%);
-    mask-image: linear-gradient(to bottom, transparent, #000 7%), linear-gradient(to right, transparent, #000 5%);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-  }
-
   .rise {
     animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }

@@ -19,7 +19,7 @@ const config: Config = {
         'text-primary': '#111110',
         'text-secondary': '#33332f',
         'text-muted': '#62625c',
-        // The red of his portrait. "poster" is for areas, "accent" is dark enough for text on white.
+        // The red of his portrait. "poster" is for small accents, never a whole section, "accent" is dark enough for text on white.
         poster: '#f02a39',
         accent: '#d0162a',
         ink: '#111110',

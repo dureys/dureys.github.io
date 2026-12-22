@@ -11,7 +11,7 @@ import { Contact } from '@/components/sections/Contact';
 export default function Home() {
   return (
     <>
-      <Navbar onRed />
+      <Navbar />
       <main id="main">
         <Hero />
         <AgentRun />
