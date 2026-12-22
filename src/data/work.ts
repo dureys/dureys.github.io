@@ -8,6 +8,7 @@ export interface WorkItem {
   value: string;
   valueLabel: string;
   href: string;
+  image?: { src: string; alt: string; caption: string; width: number; height: number };
 }
 
 export const work: WorkItem[] = [
@@ -54,5 +55,12 @@ export const work: WorkItem[] = [
     value: '30+',
     valueLabel: 'issues published so far, two every match week',
     href: '/systems/#fantasy-magazine',
+    image: {
+      src: '/images/magazine-page.jpg',
+      alt: 'Magazine page in Turkish with a chart that places all twenty Premier League clubs by the chances they create and allow',
+      caption: 'A page from the week 16 issue, in Turkish: who creates chances and who allows them.',
+      width: 1200,
+      height: 1390,
+    },
   },
 ];

@@ -2,7 +2,7 @@ const team = [
   {
     seat: 'Builders',
     who: 'Claude Code and Codex',
-    body: 'They write the code for every product on this page. I set the scope and the business rules, and I review what they deliver.',
+    body: 'They write the code for everything the studio builds. I set the scope and the business rules, and I review what they deliver.',
     proof: 'Every day',
   },
   {
@@ -14,8 +14,8 @@ const team = [
   {
     seat: 'Researchers',
     who: 'Agents that take cards from a task board',
-    body: 'A card starts an agent on a private server. The agent does the work and reports back on the card, and I approve it. A research card comes back as a fact sheet with 10 sources.',
-    proof: '10 sources in 5 minutes',
+    body: 'A card starts an agent on a private server. The agent does the work and reports back on the card, and I approve it or send it back.',
+    proof: 'See one run above',
   },
   {
     seat: 'Memory',

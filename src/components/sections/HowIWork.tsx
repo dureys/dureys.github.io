@@ -38,7 +38,7 @@ export function HowIWork() {
 
         <dl className="mt-12 grid grid-cols-1 gap-x-10 gap-y-6 border-t border-border-strong pt-7 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <dt className="mono-label mb-3">Tools I use every day</dt>
+            <dt className="mono-label mb-3">Tools I work with</dt>
             <dd className="font-display text-2xl leading-snug md:text-3xl">{tools.join(' · ')}</dd>
           </div>
           <div>

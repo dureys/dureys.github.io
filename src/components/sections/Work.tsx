@@ -54,6 +54,20 @@ export function Work() {
                   ))}
                 </ol>
 
+                {item.image && (
+                  <figure className="mt-7">
+                    <img
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      width={item.image.width}
+                      height={item.image.height}
+                      loading="lazy"
+                      className="h-auto w-full border border-ink"
+                    />
+                    <figcaption className="mt-2 text-sm text-text-muted">{item.image.caption}</figcaption>
+                  </figure>
+                )}
+
                 <a href={item.href} className="link mt-3 inline-block py-3 text-sm font-medium">
                   Read the case study
                 </a>

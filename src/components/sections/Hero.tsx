@@ -22,7 +22,7 @@ export function Hero() {
         <div className="grid grid-cols-5 items-end gap-x-4 lg:hidden">
           <Portrait className="col-span-1 aspect-[4/5]" />
           <div className="col-span-4">
-            <p className="mono-label">Product manager and AI builder · Berlin</p>
+            <p className="mono-label">AI builder and product manager · Berlin</p>
             <p className="mt-1.5 text-xs leading-snug text-text-muted">
               German and Turkish citizen, full EU work rights · Available now
             </p>
@@ -30,7 +30,7 @@ export function Hero() {
         </div>
 
         <p className="mono-label hidden lg:block">
-          Product manager and AI builder · Berlin · German and Turkish citizen, full EU work rights · Available now
+          AI builder and product manager · Berlin · German and Turkish citizen, full EU work rights · Available now
         </p>
 
         {/* The story in one line: what I did for seven years, and what I do with it now. */}
@@ -57,10 +57,13 @@ export function Hero() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-base">
               <a
-                href="#work"
+                href="#agent"
                 className="bg-ink px-6 py-3.5 font-medium text-paper transition-colors duration-200 hover:bg-accent"
               >
-                See the work
+                See an agent at work
+              </a>
+              <a href="#work" className="link py-3">
+                What I shipped
               </a>
               <a href={`mailto:${personalInfo.email}`} className="link py-3">
                 {personalInfo.email}

@@ -22,7 +22,7 @@ const mono = IBM_Plex_Mono({
   variable: '--font-mono',
 });
 
-const title = 'Oguzhan Durace | Product manager and AI builder';
+const title = 'Oguzhan Durace | AI builder and product manager';
 const description =
   'For seven years I built the systems that sales, support and operations teams work in. Now I upgrade them with AI, and I build it myself with a team of AI agents. Berlin.';
 
