@@ -55,6 +55,12 @@ export function Card({ project }: CardProps) {
           </a>
         )}
 
+        {project.id === 'capacity-planner' && (
+          <a href="/workflows/capacity/" className="link mt-4 inline-block py-3 font-medium">
+            Open the planner
+          </a>
+        )}
+
         <details className="group mt-7 max-w-2xl">
           <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-3 text-sm font-medium">
             <span

@@ -8,7 +8,7 @@ import { enterpriseProjects, personalProjects } from '@/data/projects';
 export const metadata: Metadata = {
   title: 'Case studies | Oguzhan Durace',
   description:
-    'Eight pieces of work in detail: the problem, what I built, the tradeoffs and what came out of it. Work inside companies and my own products.',
+    'Nine pieces of work in detail: the problem, what I built, the tradeoffs and what came out of it. Work inside companies and my own products.',
   alternates: { canonical: '/systems/' },
   openGraph: {
     title: 'Case studies | Oguzhan Durace',

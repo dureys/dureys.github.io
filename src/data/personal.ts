@@ -9,14 +9,9 @@ export const personalInfo: PersonalInfo = {
   phone: '+49 176 8009 3317',
   linkedin: 'https://www.linkedin.com/in/oguzhandurace/',
   github: 'https://github.com/dureys',
-  cvUrl: '/#cv',
+  // The only CV on the site. OguzhanDurace_CV_AI.pdf is the same file, kept so older links still work.
+  cvUrl: '/Oguzhan_Durace_CV.pdf',
 };
-
-/** Two CVs, one per kind of role. The old file name stays alive for links that still point to it. */
-export const cvFiles: { label: string; href: string }[] = [
-  { label: 'CV for AI and automation roles', href: '/OguzhanDurace_CV_AI.pdf' },
-  { label: 'CV for product roles', href: '/OguzhanDurace_CV_Product.pdf' },
-];
 
 /** The numbers under the hero: two from companies, two from the agents. Estimates say "about". */
 export const ledger: { value: string; label: string; about?: boolean }[] = [

@@ -29,7 +29,7 @@ export function Work() {
       <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text-secondary">
         Four problems I solved, and what changed.{' '}
         <a href="/systems/" className="link font-medium text-text-primary">
-          All eight case studies
+          All nine case studies
         </a>
       </p>
 

@@ -1,4 +1,4 @@
-import { personalInfo, cvFiles } from '@/data/personal';
+import { personalInfo } from '@/data/personal';
 
 export function Contact() {
   return (
@@ -49,13 +49,11 @@ export function Contact() {
                   GitHub
                 </a>
               </li>
-              {cvFiles.map((f) => (
-                <li key={f.href}>
-                  <a href={f.href} className="inline-block py-2.5 underline decoration-white/50 underline-offset-4 hover:decoration-white">
-                    {f.label} (PDF)
-                  </a>
-                </li>
-              ))}
+              <li>
+                <a href={personalInfo.cvUrl} className="inline-block py-2.5 underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                  My CV (PDF)
+                </a>
+              </li>
             </ul>
           </div>
         </div>

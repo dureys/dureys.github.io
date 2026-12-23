@@ -2,6 +2,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Hero } from '@/components/sections/Hero';
 import { CatchIt } from '@/components/sections/CatchIt';
+import { Planner } from '@/components/sections/Planner';
 import { AgentRun } from '@/components/sections/AgentRun';
 import { Work } from '@/components/sections/Work';
 import { Studio } from '@/components/sections/Studio';
@@ -18,6 +19,7 @@ export default function Home() {
         <Hero />
         <CatchIt />
         <Work />
+        <Planner />
         <AgentRun />
         <Studio />
         <JobAds />

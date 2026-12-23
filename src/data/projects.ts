@@ -375,6 +375,63 @@ export const personalProjects: Project[] = [
     "systemNo": 7
   },
   {
+    "id": "capacity-planner",
+    "title": "Capacity forecast for an onboarding team",
+    "description": "Sixteen weeks of onboarding work against the people who can do it, per language and product, from the deal pipeline and planned absences.",
+    "longDescription": "A planner for the team that sets up new customers. It counts planned hours per week from signed and open deals and compares them with available hours per language and product pool. It names the short weeks, shows what is inside each one and tests moves before it suggests them. Runs on invented sample data in the browser.",
+    "impact": "The team peaks at 81%. One pool is at 119%.",
+    "technologies": [
+      "TypeScript",
+      "Planning rules",
+      "Pipeline weighting",
+      "Automated checks",
+      "Next.js"
+    ],
+    "isPrivate": false,
+    "category": "data",
+    "deepDive": {
+      "status": "Working prototype",
+      "timeframe": "December 2026, sample data",
+      "audience": "Leads of onboarding and professional services teams who have to say yes or no to a start date",
+      "flow": [
+        "Deal pipeline",
+        "Planned absences",
+        "Hours per pool and week",
+        "Short weeks named",
+        "Tested moves",
+        "Planner decides"
+      ],
+      "problem": "An onboarding lead is asked every week whether the team can take what sales is about to sign. Headcount says yes. But work is tied to a language and to a product skill, so a team with free hours overall can still be unable to start a German payroll customer in March.",
+      "solution": "The planner counts hours per pool and week from 294 sample onboardings and 14 people. Open deals count by their chance of closing, with the floor and the ceiling one click away. Each short week can be opened to see the customers and the people in it. Moves such as a later start or lending a colleague who speaks the language are tested by the same code and shown only if they help. I own the planning rules, the sample design and the checks. Claude supports the implementation.",
+      "tradeoffs": [
+        {
+          "head": "Plain code over a model for the forecast",
+          "because": "a planner has to be able to open a week and see why it is short, and a learned estimate cannot show that."
+        },
+        {
+          "head": "Pools over named assignments",
+          "because": "the forecast answers whether there are enough people, and who takes which customer is a second decision with a different owner."
+        },
+        {
+          "head": "Three ways to count over one average",
+          "because": "a deal at 40% does not arrive as 40% of a customer, so the planner can switch between signed work, chances and everything closing."
+        },
+        {
+          "head": "Sixteen weeks over two quarters",
+          "because": "inside that window a new hire is not yet at half speed, so the page stays with the moves that can still work."
+        }
+      ],
+      "impactDetail": "Working prototype on invented data. It shows the method and the judgement, not a result at a company. Nine automated checks confirm, among other things, that every week adds up from its parts and that every suggested move does what it says.",
+      "watchNext": [
+        "Planned hours against logged hours on finished projects",
+        "How often a start date survives until kickoff",
+        "Measured win rate per stage and market",
+        "Short weeks that the plan missed"
+      ]
+    },
+    "systemNo": 7.5
+  },
+  {
     "id": "polywhale",
     "title": "Polywhale | Signal analysis prototype",
     "description": "A data analysis prototype exploring convergence patterns across participant activity.",

@@ -24,7 +24,7 @@ export function Hero() {
               >
                 Catch my AI making a mistake
               </a>
-              <a href="/#cv" className="link py-3 text-lg font-semibold">
+              <a href={personalInfo.cvUrl} className="link py-3 text-lg font-semibold">
                 Get my CV
               </a>
             </div>

@@ -7,4 +7,5 @@ export const ownership: Record<string,{scope:string;delivery:string}> = {
  'knowledge-tools':{scope:'Tool boundaries, retrieval and capture requirements, fixture testing and ongoing use.',delivery:'Four focused MCP tools keep source material and working context accessible across AI sessions.'},
  'multi-agent-crm':{scope:'Business rules, structured handoffs, integration choices and acceptance.',delivery:'The prototype separates account enrichment, segmentation and drafting. A person reviews outreach before sending.'},
  'routing-evaluation':{scope:'Test cases, expected routes, review thresholds and interpretation of errors.',delivery:'Authored cases make failure patterns inspectable before applying a routing policy to real traffic.'},
+ 'capacity-planner':{scope:'Problem framing, planning rules, sample data design and the checks, with AI supported implementation.',delivery:'Not in use at a company. A real rollout starts with one team lead, last quarter of logged hours and a weekly review of the weeks the plan got wrong.'},
 };
